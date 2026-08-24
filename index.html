@@ -1,0 +1,842 @@
+<div id="esgMock" class="esg-root">
+  <style>
+    #esgMock{--act-cyan:#69d2e7;--act-aqua:#a5dcd9;--act-orange:#f68934;--act-cream:#e2e6cd;--act-ink:#000000;--act-white:#ffffff;background:#ffffff;color:#152033;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:0;min-height:900px;width:100%;}
+    #esgMock *{box-sizing:border-box}
+    #esgMock button,#esgMock input,#esgMock select{font:inherit}
+    #esgMock button:focus-visible,#esgMock input:focus-visible,#esgMock select:focus-visible{outline:3px solid rgba(255,138,47,.35);outline-offset:2px}
+    #esgMock .app-shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:900px}
+    #esgMock .sidebar{background:#e9f7f7;color:var(--act-ink);padding:20px 14px;display:flex;flex-direction:column;gap:18px;border-right:1px solid #d6ecec}
+    #esgMock .brand{padding:6px 10px 14px;border-bottom:1px solid #c7e4e4}
+    #esgMock .brand-row{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px}
+    #esgMock .brand-mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,var(--act-cyan) 0 50%,var(--act-orange) 50% 100%);display:grid;place-items:center;font-weight:800;color:var(--act-ink)}
+    #esgMock .brand-sub{font-size:11px;color:#5f7b7b;margin-top:6px;letter-spacing:.04em}
+    #esgMock .nav{display:flex;flex-direction:column;gap:5px}
+    #esgMock .nav button{width:100%;border:0;background:transparent;color:#314949;padding:11px 12px;border-radius:9px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+    #esgMock .nav button:hover{background:#d8eeee;color:var(--act-ink)}
+    #esgMock .nav button.active{background:var(--act-orange);color:var(--act-ink);font-weight:750}
+    #esgMock .dot{width:8px;height:8px;border-radius:50%;background:#7eaaaa;flex:0 0 auto}
+    #esgMock .nav button.active .dot{background:var(--act-ink);box-shadow:0 0 0 4px rgba(18,18,18,.10)}
+    #esgMock .sidebar-footer{margin-top:auto;padding:12px 10px;border-top:1px solid #c7e4e4;font-size:11px;color:#617979;line-height:1.5}
+    #esgMock .main{min-width:0;padding:22px 26px 34px}
+    #esgMock .topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
+    #esgMock .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:light-dark(#64748b,#98a9c0);font-weight:700}
+    #esgMock h1{font-size:25px;line-height:1.2;margin:4px 0 4px}
+    #esgMock .subtitle{font-size:13px;color:light-dark(#64748b,#9fb0c7);margin:0}
+    #esgMock .measure-pill{padding:8px 11px;border:1px solid light-dark(#cfd8e6,#25344b);background:light-dark(#fff,#111c2d);border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+    #esgMock .page{display:none}
+    #esgMock .page.active{display:block}
+    #esgMock .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+    #esgMock .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    #esgMock .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    #esgMock .card{background:light-dark(#fff,#101b2b);border:1px solid light-dark(#dce4ef,#223149);border-radius:14px;padding:16px;min-width:0}
+    #esgMock .card h2,#esgMock .card h3{margin:0}
+    #esgMock .card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}
+    #esgMock .card-title{font-size:14px;font-weight:750}
+    #esgMock .card-note{font-size:11px;color:light-dark(#738198,#91a4bf)}
+    #esgMock .metric{font-size:25px;font-weight:780;margin-top:8px;letter-spacing:-.03em}
+    #esgMock .metric-label{font-size:11px;color:light-dark(#65758b,#8fa4c0)}
+    #esgMock .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:750}
+    #esgMock .pass{background:rgba(165,220,217,.35);color:#236e6b}
+    #esgMock .review{background:rgba(246,137,52,.18);color:#a74e0b}
+    #esgMock .fail{background:rgba(0,0,0,.08);color:#000}
+    #esgMock .neutral{background:rgba(226,230,205,.62);color:#4b5143}
+    #esgMock .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+    #esgMock .section-title{font-size:16px;font-weight:760;margin:2px 0 14px}
+    #esgMock .section-desc{font-size:12px;color:light-dark(#65758b,#8fa4c0);margin:-8px 0 16px;max-width:760px;line-height:1.5}
+    #esgMock .chart{width:100%;height:230px;border-radius:10px;background:light-dark(#f8fafc,#0b1524);border:1px solid light-dark(#e3e8ef,#1c2a3e);overflow:hidden}
+    #esgMock .chart svg{width:100%;height:100%;display:block}
+    #esgMock .axis{stroke:light-dark(#cbd5e1,#40506a);stroke-width:1}
+    #esgMock .gridline{stroke:light-dark(#e8edf3,#223149);stroke-width:1}
+    #esgMock .line1{fill:none;stroke:var(--act-cyan);stroke-width:3}
+    #esgMock .line2{fill:none;stroke:var(--act-aqua);stroke-width:2.5}
+    #esgMock .line3{fill:none;stroke:var(--act-orange);stroke-width:2.2}
+    #esgMock .band{fill:rgba(89,199,216,.15)}
+    #esgMock .target{stroke:#64748b;stroke-width:1.4;stroke-dasharray:5 5}
+    #esgMock .svg-label{font-size:10px;fill:light-dark(#64748b,#9aabc2)}
+    #esgMock .table-wrap{overflow:auto;border:1px solid light-dark(#e0e6ef,#26364d);border-radius:10px}
+    #esgMock table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+    #esgMock th{background:light-dark(#f7f9fc,#172438);text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:light-dark(#65758b,#a6b5c8);padding:10px;border-bottom:1px solid light-dark(#e3e8ef,#2a3a51)}
+    #esgMock td{padding:10px;border-bottom:1px solid light-dark(#edf1f5,#1e2b3e)}
+    #esgMock tr:last-child td{border-bottom:0}
+    #esgMock .num{text-align:right;font-variant-numeric:tabular-nums}
+    #esgMock .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #esgMock .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+    #esgMock label{font-size:11px;font-weight:700;color:light-dark(#52647b,#b0bfd2)}
+    #esgMock input,#esgMock select{width:100%;min-height:42px;border-radius:9px;border:1px solid light-dark(#ccd6e3,#31435d);background:light-dark(#fff,#0c1726);color:inherit;padding:9px 10px;font-size:13px}
+    #esgMock .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    #esgMock .btn{border:1px solid transparent;border-radius:9px;min-height:42px;padding:9px 13px;font-weight:700;font-size:12px;cursor:pointer}
+    #esgMock .btn.primary{background:var(--act-orange);color:var(--act-ink)}
+    #esgMock .btn.primary:hover{background:#f27c20}
+    #esgMock .btn.secondary{background:light-dark(#fff,#162338);color:inherit;border-color:light-dark(#cfd8e6,#30415a)}
+    #esgMock .btn.secondary:hover{background:light-dark(#f5f8fc,#1c2c44)}
+    #esgMock .progress{height:9px;background:light-dark(#e8edf4,#223148);border-radius:99px;overflow:hidden;margin-top:12px}
+    #esgMock .progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--act-cyan),var(--act-orange));transition:width .25s ease}
+    #esgMock .validation-list{display:grid;gap:8px}
+    #esgMock .validation-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 96px 86px;gap:10px;align-items:center;padding:10px;border:1px solid light-dark(#e1e7ef,#25354c);border-radius:10px;background:light-dark(#fff,#0e1928)}
+    #esgMock .validation-name{font-size:12px;font-weight:700}
+    #esgMock .validation-sub{font-size:10px;color:light-dark(#748297,#8fa3be);margin-top:3px}
+    #esgMock .heatmap{display:grid;grid-template-columns:76px repeat(5,1fr);gap:4px;min-width:520px}
+    #esgMock .heatmap .cell{min-height:42px;border-radius:7px;display:grid;place-items:center;text-align:center;padding:4px;font-size:10px;font-variant-numeric:tabular-nums}
+    #esgMock .heatmap .head{background:transparent;color:light-dark(#697991,#91a4bf);font-weight:700}
+    #esgMock .hm-good{background:rgba(165,220,217,.40);color:#236e6b}
+    #esgMock .hm-mid{background:rgba(246,137,52,.22);color:#934707}
+    #esgMock .hm-bad{background:rgba(0,0,0,.09);color:#000}
+    #esgMock .activity{display:grid;gap:9px}
+    #esgMock .activity-item{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:light-dark(#52647b,#afbed1)}
+    #esgMock .activity-icon{width:25px;height:25px;border-radius:50%;background:#e8f7f7;display:grid;place-items:center;flex:0 0 auto;font-size:11px;font-weight:800;color:#2a8fa0}
+    #esgMock .activity strong{display:block;color:light-dark(#223047,#e7eef9);font-size:11px;margin-bottom:2px}
+    #esgMock .summary-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+    #esgMock .mini{border:1px solid light-dark(#e0e6ef,#26364d);border-radius:9px;padding:10px;background:light-dark(#f9fbfd,#0d1827)}
+    #esgMock .mini .v{font-size:15px;font-weight:760;margin-top:4px}
+    #esgMock .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:light-dark(#607188,#96a9c2);margin-top:8px}
+    #esgMock .legend span{display:inline-flex;align-items:center;gap:6px}
+    #esgMock .swatch{width:14px;height:3px;border-radius:2px;background:var(--act-cyan)}
+    #esgMock .swatch.purple{background:var(--act-aqua)}.swatch.amber{background:var(--act-orange)}.swatch.grey{background:#64748b}
+    #esgMock .mock-banner{display:flex;gap:9px;align-items:flex-start;background:#eefafa;border:1px solid #cde9e9;padding:10px 12px;border-radius:10px;font-size:11px;color:#355b63;margin-bottom:15px}
+    #esgMock .mock-banner strong{color:#16434a}
+    #esgMock .workflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+    #esgMock .workflow-step{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:9px;border:1px solid light-dark(#dfe6ef,#27374f);background:light-dark(#fff,#101b2b);font-size:11px;font-weight:700}
+    #esgMock .workflow-step.done{color:light-dark(#067647,#52e2ad)}
+    #esgMock .workflow-step.current{border-color:var(--act-orange);background:#fff4ea}
+    #esgMock .workflow-arrow{color:light-dark(#94a3b8,#61748d);font-size:12px}
+    #esgMock .segmented{display:flex;gap:6px;flex-wrap:wrap}
+    #esgMock .segmented button{min-height:36px;padding:7px 10px;border:1px solid light-dark(#ced8e5,#30415a);background:light-dark(#fff,#142136);color:inherit;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+    #esgMock .segmented button.active{background:var(--act-orange);border-color:var(--act-orange);color:var(--act-ink)}
+    #esgMock .pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    #esgMock .pill{padding:6px 8px;border-radius:999px;background:light-dark(#eef3f8,#18273c);font-size:10px;color:light-dark(#53657c,#afbed1);font-weight:700}
+    #esgMock .wide-table table{min-width:860px}
+    #esgMock .kpi-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+    #esgMock .kpi-box{padding:10px;border:1px solid light-dark(#e0e6ef,#26364d);border-radius:9px;background:light-dark(#fafcff,#0c1726)}
+    #esgMock .kpi-box .v{font-weight:800;font-size:15px;margin-top:3px}
+    #esgMock .callout{padding:12px;border-radius:10px;background:#eefafa;border:1px solid #cde9e9;font-size:11px;line-height:1.5;color:#3d5d63}
+    #esgMock .theme-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 10px;border:1px solid #d5dce6;border-radius:9px;background:#fff;color:#27364a;font-size:11px;font-weight:750;cursor:pointer}
+    #esgMock .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    #esgMock[data-theme="dark"]{background:#101417;color:#eef4f7}
+    #esgMock[data-theme="dark"] .sidebar{background:#172124;color:#eef4f7;border-right-color:#2c3a3e}
+    #esgMock[data-theme="dark"] .brand{border-bottom-color:#2c3a3e}
+    #esgMock[data-theme="dark"] .brand-sub,#esgMock[data-theme="dark"] .sidebar-footer{color:#a8bcbc}
+    #esgMock[data-theme="dark"] .sidebar-footer{border-top-color:#2c3a3e}
+    #esgMock[data-theme="dark"] .nav button{color:#d6e5e5}
+    #esgMock[data-theme="dark"] .nav button:hover{background:#233337;color:#fff}
+    #esgMock[data-theme="dark"] .nav button.active{background:var(--act-orange);color:var(--act-ink)}
+    #esgMock[data-theme="dark"] .card,#esgMock[data-theme="dark"] .workflow-step,#esgMock[data-theme="dark"] .validation-row{background:#171d21;border-color:#2d3940}
+    #esgMock[data-theme="dark"] .chart,#esgMock[data-theme="dark"] .mini,#esgMock[data-theme="dark"] .kpi-box{background:#12181c;border-color:#2d3940}
+    #esgMock[data-theme="dark"] input,#esgMock[data-theme="dark"] select{background:#12181c;border-color:#39474f;color:#eef4f7}
+    #esgMock[data-theme="dark"] th{background:#1b2429;color:#b9c8ce;border-bottom-color:#334149}
+    #esgMock[data-theme="dark"] td{border-bottom-color:#28343b}
+    #esgMock[data-theme="dark"] .table-wrap{border-color:#334149}
+    #esgMock[data-theme="dark"] .measure-pill,#esgMock[data-theme="dark"] .btn.secondary,#esgMock[data-theme="dark"] .theme-toggle{background:#171d21;border-color:#39474f;color:#eef4f7}
+    #esgMock[data-theme="dark"] .mock-banner,#esgMock[data-theme="dark"] .callout{background:#172426;border-color:#2c4b4d;color:#cbe4e5}
+    #esgMock[data-theme="dark"] .workflow-step.current{background:#332215;border-color:var(--act-orange)}
+    #esgMock[data-theme="dark"] .activity-icon{background:#203033;color:#82dce8}
+    #esgMock .hidden-mobile{display:block}
+    #esgMock .curve-hero{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(110px,.7fr));gap:10px;align-items:stretch;margin:0 0 14px}
+    #esgMock .curve-hero-main{border:1px solid light-dark(#dfe6eb,#2d3940);background:light-dark(#fbfdfd,#151b1f);border-radius:12px;padding:14px 16px}
+    #esgMock .curve-hero-main .headline{font-size:15px;font-weight:780;margin-bottom:4px}
+    #esgMock .curve-hero-main .sub{font-size:11px;color:light-dark(#64748b,#9fb0bc);line-height:1.45}
+    #esgMock .curve-stat{border:1px solid light-dark(#dfe6eb,#2d3940);background:light-dark(#fff,#151b1f);border-radius:12px;padding:12px}
+    #esgMock .curve-stat .k{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:light-dark(#748297,#9fb0bc);font-weight:800}
+    #esgMock .curve-stat .v{font-size:16px;font-weight:800;margin-top:4px;white-space:nowrap}
+    #esgMock .curve-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid light-dark(#dfe6eb,#2d3940);border-radius:11px;background:light-dark(#fbfdfd,#141a1e)}
+    #esgMock .curve-toolbar-left,#esgMock .curve-toolbar-right{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    #esgMock .source-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid light-dark(#d7e4e5,#324147);background:light-dark(#f7fbfb,#192226);border-radius:999px;font-size:10px;font-weight:750;color:light-dark(#3b5b61,#c6d5da)}
+    #esgMock .source-chip i{width:7px;height:7px;border-radius:50%;background:var(--act-cyan);display:inline-block}
+    #esgMock .curve-section-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:light-dark(#6d7d8c,#9fb0bc);margin:2px 0 8px}
+    #esgMock .curve-scroll{max-height:520px;overflow:auto;border:1px solid light-dark(#e0e6ef,#26364d);border-radius:10px}
+    #esgMock .curve-scroll table{min-width:760px}
+    #esgMock .curve-scroll th{position:sticky;top:0;z-index:2}
+    #esgMock .region-tag{display:inline-flex;padding:4px 7px;border-radius:999px;font-size:9px;font-weight:800;background:rgba(105,210,231,.16);color:#2e6f78}
+    #esgMock .region-tag.extra{background:rgba(165,220,217,.30);color:#356a68}
+    #esgMock .output-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    #esgMock .output-note{font-size:10px;color:light-dark(#748297,#9fb0bc)}
+    @media(max-width:980px){#esgMock .app-shell{grid-template-columns:190px minmax(0,1fr)}#esgMock .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}#esgMock .grid3{grid-template-columns:1fr}#esgMock .summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}#esgMock .kpi-line{grid-template-columns:repeat(2,minmax(0,1fr))}#esgMock .curve-hero{grid-template-columns:repeat(2,minmax(0,1fr))}#esgMock .curve-hero-main{grid-column:1/-1}}
+    @media(max-width:720px){#esgMock .app-shell{display:block}#esgMock .sidebar{padding:12px;gap:10px}#esgMock .brand{padding-bottom:10px}#esgMock .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#esgMock .nav button{padding:9px;font-size:11px;justify-content:center;text-align:center}#esgMock .nav .dot{display:none}#esgMock .sidebar-footer{display:none}#esgMock .main{padding:18px 14px 28px}#esgMock .grid2,#esgMock .form-grid{grid-template-columns:1fr}#esgMock .validation-row{grid-template-columns:minmax(0,1fr) 80px;gap:7px}#esgMock .validation-row .hide-sm{display:none}#esgMock .summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#esgMock .topbar{flex-direction:column}#esgMock .hidden-mobile{display:none}}
+    @media(max-width:420px){#esgMock .nav{grid-template-columns:repeat(2,minmax(0,1fr))}#esgMock .grid4{grid-template-columns:1fr}#esgMock .summary-strip{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){#esgMock .progress>span{transition:none}}
+  </style>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="ESG navigation">
+      <div class="brand">
+        <div class="brand-row"><div class="brand-mark">E</div><div>Economic Scenario Generator</div></div>
+        <div class="brand-sub">MARKET-CONSISTENT MODELLING</div>
+      </div>
+      <nav class="nav">
+        <button type="button" class="active" data-page="dashboard"><span class="dot"></span>Dashboard</button>
+        <button type="button" data-page="market"><span class="dot"></span>Market Data</button>
+        <button type="button" data-page="curves"><span class="dot"></span>Curve Calibration</button>
+        <button type="button" data-page="models"><span class="dot"></span>Models</button>
+        <button type="button" data-page="calibration"><span class="dot"></span>Calibration</button>
+        <button type="button" data-page="dependency"><span class="dot"></span>Dependency</button>
+        <button type="button" data-page="scenarios"><span class="dot"></span>Scenarios</button>
+        <button type="button" data-page="projection"><span class="dot"></span>Projection</button>
+        <button type="button" data-page="validation"><span class="dot"></span>Validation</button>
+        <button type="button" data-page="stress"><span class="dot"></span>Stress Testing</button>
+        <button type="button" data-page="export"><span class="dot"></span>Export</button>
+      </nav>
+      <div class="sidebar-footer">Yield-curve engine: live calculations<br>Other ESG modules remain staged.<br>Version 0.3 Curve Engine</div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="eyebrow">ESG Workspace / FY2026 Base</div>
+          <h1 id="pageTitle">Model Dashboard</h1>
+          <p class="subtitle" id="pageSubtitle">Market-consistent scenario setup, calibration and validation overview.</p>
+        </div>
+        <div class="top-actions"><div class="measure-pill">Risk Neutral · Monthly · 30 Years</div><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">☾ Dark mode</button></div>
+      </div>
+
+      <section class="page active" data-page-panel="dashboard">
+        <div class="mock-banner"><span>ⓘ</span><div><strong>Working prototype.</strong> Yield Curve Calibration now performs live term-structure calculations in the browser. The stochastic calibration, scenario and validation modules remain illustrative until their numerical engines are implemented.</div></div>
+
+        <div class="workflow" aria-label="ESG production workflow">
+          <div class="workflow-step done">1 · Market Data</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step done">2 · Curves</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step current">3 · Calibration</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step">4 · Dependency</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step">5 · Scenarios</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step">6 · Validation</div><div class="workflow-arrow">→</div>
+          <div class="workflow-step">7 · Export</div>
+        </div>
+
+        <div class="grid4">
+          <div class="card"><div class="metric-label">SCENARIOS</div><div class="metric" id="dashScenarios">10,000</div><div class="card-note">Monte Carlo paths</div></div>
+          <div class="card"><div class="metric-label">PROJECTION</div><div class="metric">30Y</div><div class="card-note">Monthly time steps</div></div>
+          <div class="card"><div class="metric-label">RATE MODEL</div><div class="metric" style="font-size:19px">Hull-White 1F</div><div class="card-note">Piecewise volatility</div></div>
+          <div class="card"><div class="metric-label">EQUITY MODEL</div><div class="metric" style="font-size:19px">GBM</div><div class="card-note">Stochastic rates</div></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Initial Zero-Coupon Yield Curve</div><div class="card-note">Market curve as at valuation date</div></div><span class="badge pass"><span class="status-dot"></span>Loaded</span></div>
+            <div class="chart" aria-label="Illustrative zero coupon yield curve">
+              <svg viewBox="0 0 620 230" role="img">
+                <line class="axis" x1="48" y1="196" x2="596" y2="196"/><line class="axis" x1="48" y1="22" x2="48" y2="196"/>
+                <line class="gridline" x1="48" y1="55" x2="596" y2="55"/><line class="gridline" x1="48" y1="102" x2="596" y2="102"/><line class="gridline" x1="48" y1="149" x2="596" y2="149"/>
+                <path class="line1" d="M48 158 C90 151,120 143,165 138 C225 131,260 115,320 107 C385 98,435 89,490 84 C535 80,565 79,596 77"/>
+                <circle cx="48" cy="158" r="4" fill="#69d2e7"/><circle cx="165" cy="138" r="4" fill="#69d2e7"/><circle cx="320" cy="107" r="4" fill="#69d2e7"/><circle cx="490" cy="84" r="4" fill="#69d2e7"/><circle cx="596" cy="77" r="4" fill="#69d2e7"/>
+                <text class="svg-label" x="18" y="58">5%</text><text class="svg-label" x="18" y="105">4%</text><text class="svg-label" x="18" y="152">3%</text><text class="svg-label" x="44" y="215">0</text><text class="svg-label" x="155" y="215">5Y</text><text class="svg-label" x="307" y="215">10Y</text><text class="svg-label" x="476" y="215">20Y</text><text class="svg-label" x="582" y="215">30Y</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Validation Overview</div><div class="card-note">Key market-consistency and martingale checks</div></div><span class="badge pass" id="overallBadge"><span class="status-dot"></span>96% Pass</span></div>
+            <div class="validation-list">
+              <div class="validation-row"><div><div class="validation-name">Initial Curve Reproduction</div><div class="validation-sub">Simulated discount factors vs market curve</div></div><div class="num hide-sm">0.03%</div><span class="badge pass"><span class="status-dot"></span>PASS</span><div class="hide-sm"></div></div>
+              <div class="validation-row"><div><div class="validation-name">Asset Martingale Test</div><div class="validation-sub">Discounted equity total-return asset</div></div><div class="num hide-sm">1.0018</div><span class="badge pass"><span class="status-dot"></span>PASS</span><div class="hide-sm"></div></div>
+              <div class="validation-row"><div><div class="validation-name">ZCB Martingale Test</div><div class="validation-sub">Discounted zero-coupon bond values</div></div><div class="num hide-sm">0.9989</div><span class="badge pass"><span class="status-dot"></span>PASS</span><div class="hide-sm"></div></div>
+              <div class="validation-row"><div><div class="validation-name">Swaption Implied Volatility</div><div class="validation-sub">Market IV vs model-implied IV</div></div><div class="num hide-sm">0.18 vol pts</div><span class="badge review"><span class="status-dot"></span>REVIEW</span><div class="hide-sm"></div></div>
+              <div class="validation-row"><div><div class="validation-name">Equity Implied Volatility</div><div class="validation-sub">Option price / IV reproduction</div></div><div class="num hide-sm">0.11 vol pts</div><span class="badge pass"><span class="status-dot"></span>PASS</span><div class="hide-sm"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Asset Martingale</div><div class="card-note">Target ratio = 1.0000</div></div><span class="badge pass">Within tolerance</span></div>
+            <div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Asset martingale ratio chart">
+              <line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/>
+              <path class="band" d="M50 82 C140 76,220 80,300 73 C390 68,470 73,594 64 L594 139 C480 145,390 138,300 146 C220 151,140 146,50 151 Z"/>
+              <line class="target" x1="50" y1="112" x2="594" y2="112"/>
+              <path class="line1" d="M50 111 C105 115,155 105,210 113 C265 119,310 108,365 111 C425 114,480 104,530 109 C560 112,580 108,594 110"/>
+              <text class="svg-label" x="15" y="78">1.02</text><text class="svg-label" x="15" y="116">1.00</text><text class="svg-label" x="15" y="153">0.98</text><text class="svg-label" x="48" y="214">0</text><text class="svg-label" x="216" y="214">10Y</text><text class="svg-label" x="390" y="214">20Y</text><text class="svg-label" x="570" y="214">30Y</text>
+            </svg></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Recent Activity</div><div class="card-note">Illustrative model workflow</div></div></div>
+            <div class="activity" id="activityFeed">
+              <div class="activity-item"><div class="activity-icon">✓</div><div><strong>Market data loaded</strong>Yield curve, swaption surface and equity volatility surface available.</div></div>
+              <div class="activity-item"><div class="activity-icon">C</div><div><strong>Hull-White calibration completed</strong>Mock parameters updated using selected swaption instruments.</div></div>
+              <div class="activity-item"><div class="activity-icon">S</div><div><strong>Scenario set generated</strong>10,000 scenarios × 360 monthly periods.</div></div>
+              <div class="activity-item"><div class="activity-icon">V</div><div><strong>Validation completed</strong>One test marked for review; all core martingale tests pass.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="market">
+        <div class="section-title">Market Data</div>
+        <div class="section-desc">Enter or review market inputs used across curve construction, stochastic calibration and validation. This structure follows the data-first workflow used by commercial insurance ESG platforms.</div>
+        <div class="grid3" style="margin-bottom:14px">
+          <div class="card"><div class="metric-label">RATES</div><div class="metric" style="font-size:18px">Swap / Govt / Spot</div><div class="card-note">Nominal curve source</div></div>
+          <div class="card"><div class="metric-label">VOLATILITY</div><div class="metric" style="font-size:18px">Swaption Surface</div><div class="card-note">Expiry × tenor × strike</div></div>
+          <div class="card"><div class="metric-label">ASSETS</div><div class="metric" style="font-size:18px">Equity / Credit / FX</div><div class="card-note">Spot, vol, spreads and dependencies</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Zero-Coupon Yield Curve</div><div class="card-note">Illustrative continuously-compounded zero rates</div></div><span class="badge pass">Complete</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Tenor</th><th class="num">Zero Rate</th><th class="num">Discount Factor</th></tr></thead><tbody>
+              <tr><td>1Y</td><td class="num">3.35%</td><td class="num">0.9671</td></tr><tr><td>2Y</td><td class="num">3.45%</td><td class="num">0.9333</td></tr><tr><td>5Y</td><td class="num">3.65%</td><td class="num">0.8332</td></tr><tr><td>10Y</td><td class="num">3.85%</td><td class="num">0.6805</td></tr><tr><td>20Y</td><td class="num">4.00%</td><td class="num">0.4493</td></tr><tr><td>30Y</td><td class="num">4.05%</td><td class="num">0.2968</td></tr>
+            </tbody></table></div>
+            <div class="actions"><button type="button" class="btn secondary" data-toast="Yield curve reset to mock market data.">Reset Mock Data</button><button type="button" class="btn primary" data-toast="Market input validation completed: no blocking issues found.">Validate Curve</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Curve Visualisation</div><div class="card-note">Zero rate and discount factor profile</div></div></div>
+            <div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Market yield curve chart"><line class="axis" x1="48" y1="196" x2="596" y2="196"/><line class="axis" x1="48" y1="22" x2="48" y2="196"/><line class="gridline" x1="48" y1="55" x2="596" y2="55"/><line class="gridline" x1="48" y1="102" x2="596" y2="102"/><line class="gridline" x1="48" y1="149" x2="596" y2="149"/><path class="line1" d="M48 158 C90 151,120 143,165 138 C225 131,260 115,320 107 C385 98,435 89,490 84 C535 80,565 79,596 77"/><path class="line2" d="M48 37 C100 46,150 58,205 73 C270 91,335 112,405 137 C470 158,535 175,596 186"/><text class="svg-label" x="18" y="58">5%</text><text class="svg-label" x="18" y="105">4%</text><text class="svg-label" x="18" y="152">3%</text><text class="svg-label" x="44" y="215">0</text><text class="svg-label" x="155" y="215">5Y</text><text class="svg-label" x="307" y="215">10Y</text><text class="svg-label" x="476" y="215">20Y</text><text class="svg-label" x="582" y="215">30Y</text></svg></div>
+            <div class="legend"><span><i class="swatch"></i>Zero rate</span><span><i class="swatch purple"></i>Discount factor profile</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-head"><div><div class="card-title">Swaption Volatility Surface</div><div class="card-note">ATM market implied volatility — mock data</div></div><span class="badge neutral">Black Volatility</span></div>
+          <div style="overflow:auto"><div class="heatmap">
+            <div class="cell head">Expiry</div><div class="cell head">1Y</div><div class="cell head">2Y</div><div class="cell head">5Y</div><div class="cell head">10Y</div><div class="cell head">20Y</div>
+            <div class="cell head">1Y</div><div class="cell hm-good">18.20%</div><div class="cell hm-good">19.00%</div><div class="cell hm-good">20.10%</div><div class="cell hm-mid">20.80%</div><div class="cell hm-mid">21.15%</div>
+            <div class="cell head">2Y</div><div class="cell hm-good">17.50%</div><div class="cell hm-good">18.30%</div><div class="cell hm-good">19.40%</div><div class="cell hm-good">20.20%</div><div class="cell hm-mid">20.70%</div>
+            <div class="cell head">5Y</div><div class="cell hm-good">16.80%</div><div class="cell hm-good">17.40%</div><div class="cell hm-good">18.60%</div><div class="cell hm-good">19.30%</div><div class="cell hm-good">19.90%</div>
+            <div class="cell head">10Y</div><div class="cell hm-mid">16.00%</div><div class="cell hm-good">16.70%</div><div class="cell hm-good">17.80%</div><div class="cell hm-good">18.50%</div><div class="cell hm-good">19.20%</div>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="curves">
+        <div class="section-title">Yield Curve Calibration</div>
+        <div class="section-desc">This module performs real deterministic curve calculations from sourced market data. Choose a USD Treasury zero-coupon dataset or a Malaysian government-securities dataset, then bootstrap / fit the selected curve, interpolate the liquid region, extrapolate the long end, and calculate zero rates, discount factors and one-year forward rates from the resulting term structure.</div>
+
+        <div class="curve-hero">
+          <div class="curve-hero-main"><div class="headline">Deterministic Curve Engine</div><div class="sub">Build a production-style initial term structure from market instruments, validate the fit, and generate annual spot, discount-factor and forward outputs through the selected horizon.</div></div>
+          <div class="curve-stat"><div class="k">Market</div><div class="v" id="curveHeroMarket">USD</div></div>
+          <div class="curve-stat"><div class="k">As of</div><div class="v" id="curveHeroAsOf">14 Aug 2026</div></div>
+          <div class="curve-stat"><div class="k">LLP</div><div class="v" id="curveHeroLlp">30Y</div></div>
+          <div class="curve-stat"><div class="k">Output</div><div class="v" id="curveHeroHorizon">120Y</div></div>
+        </div>
+
+        <div class="curve-toolbar">
+          <div class="curve-toolbar-left"><span class="source-chip"><i></i><span id="curveHeroSource">Federal Reserve GSW</span></span><span class="source-chip">Annual output grid</span><span class="source-chip">Continuous spot & forward</span></div>
+          <div class="curve-toolbar-right"><button type="button" class="btn secondary" id="loadFedCurveBtnTop">US Treasury</button><button type="button" class="btn secondary" id="loadMyrCurveBtnTop">Malaysia MGS</button></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">1 · Curve Specification</div><div class="card-note">Market basis, interpolation and long-end methodology</div></div><span class="badge pass">LIVE</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="curveFramework">Curve Construction Method</label><select id="curveFramework"><option value="node">Node-based Bootstrap / Interpolation</option><option value="nss">Nelson-Siegel-Svensson</option><option value="sw">Smith-Wilson</option></select></div>
+              <div class="field"><label for="curveCurrency">Currency / Market</label><select id="curveCurrency"><option>USD</option><option>GBP</option><option>EUR</option><option>SGD</option><option>MYR</option><option>IDR</option></select></div>
+              <div class="field"><label for="curveInputType">Market Input Type</label><select id="curveInputType"><option value="spot">Zero / Spot Rates</option><option value="df">Discount Factors</option><option value="swap">Par Swap / OIS Rates</option><option value="bondprice">Coupon Government Bond Prices</option></select></div>
+              <div class="field"><label for="curveCompounding">Input Spot Compounding</label><select id="curveCompounding"><option value="continuous">Continuous</option><option value="annual">Annual / Effective</option></select></div>
+              <div class="field"><label for="curveLlp">Last Liquid Point (LLP, years)</label><input id="curveLlp" type="number" min="1" max="120" step="0.25" value="30"></div>
+              <div class="field"><label for="curveHorizon">Output Horizon</label><input id="curveHorizon" type="number" min="30" max="150" value="120"></div>
+              <div class="field"><label for="curveSource">Data Source / As-of</label><input id="curveSource" value="Federal Reserve GSW · 14-Aug-2026"></div>
+            </div>
+
+            <div id="nodeMethodFields" style="margin-top:12px">
+              <div class="form-grid">
+                <div class="field"><label for="interpMethod">Interpolation inside observed region</label><select id="interpMethod"><option value="logdf">Constant Forward / Log-linear DF</option><option value="linearzero">Linear Continuous Zero Rate</option><option value="cubic">Natural Cubic Spline on Zero Rates</option></select></div>
+                <div class="field"><label for="extrapMethod">Extrapolation after last observed tenor</label><select id="extrapMethod"><option value="flatforward">Flat Forward</option><option value="flatzero">Flat Zero Rate</option><option value="smithwilson">Smith-Wilson</option></select></div>
+                <div class="field" id="swapFrequencyField" style="display:none"><label for="swapFrequency">Swap Fixed-leg Frequency</label><select id="swapFrequency"><option value="1">Annual</option><option value="2">Semi-annual</option><option value="4">Quarterly</option></select></div>
+                <div class="field" id="swapConventionField" style="display:none"><label>Bootstrap Convention</label><input value="Single-curve par swap; constant-forward between solved nodes" readonly></div>
+              </div>
+              <div id="nodeSwFields" style="display:none;margin-top:12px">
+                <div class="callout" style="margin-bottom:10px"><strong>Smith-Wilson long-end parameters.</strong> These controls apply only when Smith-Wilson is selected as the extrapolation method. UFR sets the asymptotic forward-rate level; α controls the speed of convergence.</div>
+                <div class="form-grid">
+                  <div class="field"><label for="nodeUfr">Ultimate Forward Rate (annual)</label><input id="nodeUfr" value="3.30%"></div>
+                  <div class="field"><label for="nodeAlphaMode">α Mode</label><select id="nodeAlphaMode"><option value="auto">Auto · convergence criterion</option><option value="manual">Manual</option></select></div>
+                  <div class="field"><label for="nodeAlpha">α (Convergence Speed)</label><input id="nodeAlpha" value="0.050000"></div>
+                  <div class="field"><label for="nodeTolerance">Forward Convergence Tolerance</label><input id="nodeTolerance" value="1 bp"></div>
+                  <div class="field"><label for="nodeConvergencePoint">Convergence Point</label><input id="nodeConvergencePoint" value="70Y"></div>
+                  <div class="field"><label>Legacy EIOPA-style rule</label><input value="max(LLP + 40Y, 60Y); α ≥ 0.05" readonly></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="nssMethodFields" style="display:none;margin-top:12px">
+              <div class="callout" style="margin-bottom:10px"><strong>NSS is a parametric whole-curve fit, not merely an extrapolation switch.</strong> For fixed τ1 and τ2, β0–β3 determine the level, slope and curvature terms. The six parameters below are the Federal Reserve's published 14-Aug-2026 USD Treasury fit.</div>
+              <div class="form-grid">
+                <div class="field"><label for="nssFitMode">Parameter Mode</label><select id="nssFitMode"><option value="manual">Use parameters below</option><option value="fit">Fit NSS to current input nodes</option></select></div>
+                <div class="field"><label for="nssBeta0">β0</label><input id="nssBeta0" value="0.0018363251"></div>
+                <div class="field"><label for="nssBeta1">β1</label><input id="nssBeta1" value="3.9585608330"></div>
+                <div class="field"><label for="nssBeta2">β2</label><input id="nssBeta2" value="-497.9251171973"></div>
+                <div class="field"><label for="nssBeta3">β3</label><input id="nssBeta3" value="510.0806119422"></div>
+                <div class="field"><label for="nssTau1">τ1</label><input id="nssTau1" value="13.7135525337"></div>
+                <div class="field"><label for="nssTau2">τ2</label><input id="nssTau2" value="13.8889300249"></div>
+              </div>
+            </div>
+
+            <div id="swMethodFields" style="display:none;margin-top:12px">
+              <div class="callout" style="margin-bottom:10px"><strong>Smith-Wilson is a discount-function fit.</strong> It is calibrated to observed discount factors/zero-coupon prices and converges to an ultimate forward rate. For legacy EIOPA-style use, α can be solved from a convergence-point/tolerance rule rather than chosen arbitrarily.</div>
+              <div class="form-grid">
+                <div class="field"><label for="ufr">Ultimate Forward Rate (annual)</label><input id="ufr" value="3.30%"></div>
+                <div class="field"><label for="swAlphaMode">α Mode</label><select id="swAlphaMode"><option value="auto">Auto · convergence criterion</option><option value="manual">Manual</option></select></div>
+                <div class="field"><label for="convSpeed">α</label><input id="convSpeed" value="0.050000"></div>
+                <div class="field"><label for="swTolerance">Forward convergence tolerance</label><input id="swTolerance" value="1 bp"></div>
+                <div class="field"><label for="swConvergencePoint">Convergence Point</label><input id="swConvergencePoint" value="70Y"></div>
+                <div class="field"><label>Legacy EIOPA rule</label><input value="max(LLP + 40Y, 60Y); α ≥ 0.05" readonly></div>
+              </div>
+            </div>
+
+            <div class="actions"><button type="button" class="btn primary" id="buildCurveBtn">Build 120Y Curve</button><button type="button" class="btn secondary" id="loadFedCurveBtn">Load US Fed Spot</button><button type="button" class="btn secondary" id="loadMyrCurveBtn">Load Malaysia MGS Bonds</button></div>
+            <div class="card-note" id="curveCalcMessage" style="margin-top:8px">Ready. All outputs on this page will be calculated from the input table below.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">2 · Calibration Summary</div><div class="card-note">Live diagnostics from the current curve build</div></div><span class="badge pass" id="curveStatusBadge">Ready</span></div>
+            <div class="kpi-line">
+              <div class="kpi-box"><div class="metric-label">INPUT NODES</div><div class="v" id="inputNodesKpi">9</div></div>
+              <div class="kpi-box"><div class="metric-label">LAST OBSERVED</div><div class="v" id="llpKpi">30Y</div></div>
+              <div class="kpi-box"><div class="metric-label">MAX FIT ERROR</div><div class="v" id="maxFitKpi">0.00 bp</div></div>
+              <div class="kpi-box"><div class="metric-label">RMSE</div><div class="v" id="rmseKpi">0.00 bp</div></div>
+            </div>
+            <div class="pill-row" id="curveMethodPills"><span class="pill">Continuous zero inputs</span><span class="pill">Constant-forward interpolation</span><span class="pill">Flat-forward extrapolation</span><span class="pill">120Y output</span></div>
+            <div class="callout" style="margin-top:12px" id="curveMethodExplanation">Node-based mode converts each market quote to a discount factor, calibrates/bootstraps the observed nodes, interpolates within the observed region, and applies only the selected long-end extrapolation rule beyond the last node.</div>
+          </div>
+        </div>
+
+        <div class="card wide-table" style="margin-top:14px">
+          <div class="card-head"><div><div class="card-title">3 · Market Instruments</div><div class="card-note" id="inputTableNote">Federal Reserve continuously-compounded USD Treasury zero-coupon yields</div></div><span class="badge neutral" id="curveSourceBadge">REAL DATA</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Maturity / Tenor</th><th class="num">Coupon (%)</th><th class="num" id="quoteHeader">Market Quote</th><th class="num">Calibrated Spot (%)</th><th class="num">Discount Factor</th><th class="num" id="errorHeader">Calibration Error</th><th>Status</th></tr></thead><tbody id="curveInputBody"></tbody></table></div>
+          <div class="callout" style="margin-top:10px" id="curveSourceNote"><strong>Source:</strong> Federal Reserve Gürkaynak-Sack-Wright nominal zero-coupon curve. The source publishes continuously compounded zero yields and Svensson parameters.</div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card"><div class="card-head"><div><div class="card-title">4 · Calculated 120-Year Zero Curve</div><div class="card-note" id="curveChartNote">Live continuous zero rates</div></div><span class="badge pass" id="curveConstructedBadge">Calculated</span></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Calculated 120 year yield curve"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><line class="gridline" x1="50" y1="70" x2="594" y2="70"/><line class="gridline" x1="50" y1="115" x2="594" y2="115"/><line class="gridline" x1="50" y1="160" x2="594" y2="160"/><path id="curveObservedPath" class="line1" d=""/><path id="curveExtrapPath" class="line2" d=""/><line id="curveLlpLine" class="target" x1="186" y1="28" x2="186" y2="194"/><text class="svg-label" x="46" y="214">0Y</text><text class="svg-label" x="176" y="214">30Y</text><text class="svg-label" x="312" y="214">60Y</text><text class="svg-label" x="448" y="214">90Y</text><text class="svg-label" x="565" y="214">120Y</text><text class="svg-label" id="curveYMaxLabel" x="8" y="35"></text><text class="svg-label" id="curveYMidLabel" x="8" y="115"></text><text class="svg-label" id="curveYMinLabel" x="8" y="188"></text><text class="svg-label" id="curveLlpLabel" x="191" y="40">Last observed</text></svg></div><div class="legend"><span><i class="swatch"></i>Observed / fitted region</span><span><i class="swatch purple"></i>Long-end extension</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">5 · Calculated 1-Year Forward Curve</div><div class="card-note">Continuous annual forward rate from P(0,t−1) / P(0,t)</div></div><span class="badge pass">LIVE</span></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Calculated one year forward curve"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><line class="gridline" x1="50" y1="70" x2="594" y2="70"/><line class="gridline" x1="50" y1="115" x2="594" y2="115"/><line class="gridline" x1="50" y1="160" x2="594" y2="160"/><path id="forwardObservedPath" class="line1" d=""/><path id="forwardExtrapPath" class="line3" d=""/><text class="svg-label" x="46" y="214">1Y</text><text class="svg-label" x="176" y="214">30Y</text><text class="svg-label" x="312" y="214">60Y</text><text class="svg-label" x="448" y="214">90Y</text><text class="svg-label" x="565" y="214">120Y</text><text class="svg-label" id="forwardYMaxLabel" x="8" y="35"></text><text class="svg-label" id="forwardYMidLabel" x="8" y="115"></text><text class="svg-label" id="forwardYMinLabel" x="8" y="188"></text></svg></div><div class="legend"><span><i class="swatch"></i>Liquid-region forward</span><span><i class="swatch amber"></i>Extrapolated forward</span></div></div>
+        </div>
+
+        <div class="card" style="margin-top:14px"><div class="card-head"><div><div class="card-title">6 · Curve Validation</div><div class="card-note">Checks calculated from the current market dataset and curve</div></div></div><div class="validation-list"><div class="validation-row"><div><div class="validation-name">Input / Instrument Fit</div><div class="validation-sub">Spot-node fit, swap repricing or government-bond price repricing</div></div><div class="num hide-sm" id="curveFitValidation">—</div><span class="badge neutral" id="curveFitBadge">WAIT</span><div class="hide-sm"></div></div><div class="validation-row"><div><div class="validation-name">Discount-Factor Positivity</div><div class="validation-sub">All calculated discount factors must remain positive and finite</div></div><div class="num hide-sm" id="curveDfValidation">—</div><span class="badge neutral" id="curveDfBadge">WAIT</span><div class="hide-sm"></div></div><div class="validation-row"><div><div class="validation-name">Forward-Rate Diagnostics</div><div class="validation-sub">Finite one-year forwards and maximum adjacent jump</div></div><div class="num hide-sm" id="curveForwardValidation">—</div><span class="badge neutral" id="curveForwardBadge">WAIT</span><div class="hide-sm"></div></div><div class="validation-row"><div><div class="validation-name">Long-end Rule</div><div class="validation-sub" id="curveLongEndSub">Method-specific extrapolation / asymptotic behavior</div></div><div class="num hide-sm" id="curveLongEndValidation">—</div><span class="badge neutral" id="curveLongEndBadge">WAIT</span><div class="hide-sm"></div></div></div></div>
+
+        <div class="card wide-table" style="margin-top:14px">
+          <div class="card-head"><div><div class="card-title">7 · Annual Output Curve · 1Y–120Y</div><div class="card-note">Complete annual term structure generated from the current calibration</div></div><div class="output-actions"><span class="badge pass">LIVE OUTPUT</span><button type="button" class="btn secondary" id="downloadCurveCsvBtn">Export CSV</button></div></div>
+          <div class="output-note" style="margin-bottom:8px">Every annual point is shown. Rows beyond the selected LLP are explicitly marked as extrapolated.</div>
+          <div class="curve-scroll"><table><thead><tr><th>Year</th><th>Region</th><th class="num">Continuous Spot Rate</th><th class="num">Discount Factor</th><th class="num">1Y Forward Rate (Continuous)</th></tr></thead><tbody id="curveResultsBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="models">
+        <div class="section-title">Model Library</div>
+        <div class="section-desc">Choose the stochastic model family by risk factor. The architecture now mirrors the modular structure used by major ESG providers: nominal rates, real rates/inflation, equity, credit, FX and other assets.</div>
+        <div class="grid3">
+          <div class="card"><div class="card-head"><div><div class="card-title">Nominal Rates</div><div class="card-note">Risk-neutral interest-rate dynamics</div></div><span class="badge pass">Enabled</span></div><div class="field"><label>Primary Model</label><select><option>Hull-White 1F</option><option>LMM / Displaced LMM</option><option>G2++</option></select></div><div class="pill-row"><span class="pill">Yield curve fit</span><span class="pill">Swaption calibration</span><span class="pill">ZCB pricing</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Real Rates & Inflation</div><div class="card-note">Joint nominal / real framework</div></div><span class="badge neutral">Planned</span></div><div class="field"><label>Model Family</label><select><option>Mean-reverting real rate</option><option>Joint inflation model</option></select></div><div class="pill-row"><span class="pill">Real curve</span><span class="pill">CPI</span><span class="pill">Inflation swaps</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Equity</div><div class="card-note">Price and total-return dynamics</div></div><span class="badge pass">Enabled</span></div><div class="field"><label>Primary Model</label><select><option>GBM</option><option>Heston</option><option>SVJD</option></select></div><div class="pill-row"><span class="pill">Option surface</span><span class="pill">Dividend yield</span><span class="pill">Martingale</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Credit</div><div class="card-note">Spread, migration and default</div></div><span class="badge review">Designing</span></div><div class="field"><label>Model Family</label><select><option>JLT-style transition model</option><option>Reduced-form spread model</option></select></div><div class="pill-row"><span class="pill">Spreads</span><span class="pill">Ratings</span><span class="pill">Default</span><span class="pill">Recovery</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">FX</div><div class="card-note">Cross-currency scenario model</div></div><span class="badge neutral">Planned</span></div><div class="field"><label>Model Family</label><select><option>Risk-neutral FX with IR parity</option><option>Real-world FX process</option></select></div><div class="pill-row"><span class="pill">Spot</span><span class="pill">Forward parity</span><span class="pill">FX vol</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Property & Alternatives</div><div class="card-note">Extended asset universe</div></div><span class="badge neutral">Planned</span></div><div class="field"><label>Model Family</label><select><option>Factor / total-return model</option></select></div><div class="pill-row"><span class="pill">Property</span><span class="pill">Private assets</span><span class="pill">Alternatives</span></div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="calibration">
+        <div class="section-title">Model Calibration</div>
+        <div class="section-desc">Calibrate the selected stochastic models after the initial 120-year curve has been constructed. Interest-rate calibration targets the swaption surface; equity calibration targets option prices / implied volatility; other asset classes will follow the same modular process.</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Interest Rate Calibration</div><div class="card-note">Hull-White 1 Factor</div></div><span class="badge pass" id="rateCalBadge">Calibrated</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="rateModel">Model</label><select id="rateModel"><option>Hull-White 1 Factor</option><option>LMM / Displaced LMM</option><option>G2++</option></select></div>
+              <div class="field"><label for="meanRev">Mean Reversion (a)</label><input id="meanRev" type="number" step="0.001" value="0.050"></div>
+              <div class="field"><label for="volStruct">Volatility Structure</label><select id="volStruct"><option>Piecewise Constant</option><option>Constant</option></select></div>
+              <div class="field"><label for="calObjective">Calibration Objective</label><select id="calObjective"><option>Minimise IV Error</option><option>Minimise Price Error</option></select></div>
+            </div>
+            <div class="actions"><button type="button" class="btn primary" id="runCalibration">Run Mock Calibration</button><button type="button" class="btn secondary" data-toast="Calibration parameters restored to default mock values.">Reset</button></div>
+            <div class="progress" aria-label="Calibration progress"><span id="calProgress"></span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Calibrated Parameters</div><div class="card-note">Illustrative piecewise sigma term structure</div></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Interval</th><th class="num">Sigma</th><th class="num">Fit Error</th></tr></thead><tbody id="sigmaTable"><tr><td>0–1Y</td><td class="num">0.90%</td><td class="num">0.04%</td></tr><tr><td>1–2Y</td><td class="num">1.05%</td><td class="num">0.06%</td></tr><tr><td>2–5Y</td><td class="num">1.20%</td><td class="num">0.09%</td></tr><tr><td>5–10Y</td><td class="num">1.10%</td><td class="num">0.12%</td></tr><tr><td>10Y+</td><td class="num">0.95%</td><td class="num">0.18%</td></tr></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card"><div class="card-head"><div><div class="card-title">Swaption Fit</div><div class="card-note">Market IV vs model implied IV</div></div><span class="badge review">1 instrument review</span></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Swaption market and model volatility fit"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><path class="line1" d="M50 140 C100 125,145 133,195 103 C240 83,290 93,335 75 C380 62,425 78,470 57 C515 48,555 53,594 42"/><path class="line2" d="M50 143 C100 128,145 130,195 108 C240 80,290 96,335 77 C380 66,425 75,470 61 C515 51,555 56,594 46"/><text class="svg-label" x="42" y="214">1Y</text><text class="svg-label" x="185" y="214">2Y</text><text class="svg-label" x="328" y="214">5Y</text><text class="svg-label" x="465" y="214">10Y</text><text class="svg-label" x="570" y="214">20Y</text></svg></div><div class="legend"><span><i class="swatch"></i>Market IV</span><span><i class="swatch purple"></i>Model IV</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Equity Calibration</div><div class="card-note">Risk-neutral GBM setup</div></div><span class="badge pass">Ready</span></div><div class="form-grid"><div class="field"><label for="eqModel">Equity Model</label><select id="eqModel"><option>GBM</option><option disabled>Heston — future version</option></select></div><div class="field"><label for="eqVol">Flat Volatility</label><input id="eqVol" value="20.00%"></div><div class="field"><label for="divYield">Dividend Yield</label><input id="divYield" value="2.00%"></div><div class="field"><label for="corr">Rate / Equity Shock Correlation</label><input id="corr" value="-20.00%"></div></div><div class="actions"><button type="button" class="btn primary" data-toast="Equity mock calibration completed.">Calibrate Equity</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="dependency">
+        <div class="section-title">Correlation & Dependency</div>
+        <div class="section-desc">Connect the stochastic risk factors into a coherent economic world. Commercial ESGs distinguish model shock correlation from observed asset correlation, so the interface shows both the target dependency structure and simulated validation.</div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><div><div class="card-title">Target Shock Correlation</div><div class="card-note">Illustrative cross-factor matrix</div></div><span class="badge pass">PSD Check Pass</span></div><div class="table-wrap"><table><thead><tr><th></th><th class="num">Rates</th><th class="num">Equity</th><th class="num">Inflation</th><th class="num">Credit</th><th class="num">FX</th></tr></thead><tbody><tr><td>Rates</td><td class="num">1.00</td><td class="num">−0.20</td><td class="num">0.35</td><td class="num">−0.25</td><td class="num">0.10</td></tr><tr><td>Equity</td><td class="num">−0.20</td><td class="num">1.00</td><td class="num">−0.10</td><td class="num">−0.55</td><td class="num">0.15</td></tr><tr><td>Inflation</td><td class="num">0.35</td><td class="num">−0.10</td><td class="num">1.00</td><td class="num">0.10</td><td class="num">0.20</td></tr><tr><td>Credit</td><td class="num">−0.25</td><td class="num">−0.55</td><td class="num">0.10</td><td class="num">1.00</td><td class="num">0.05</td></tr><tr><td>FX</td><td class="num">0.10</td><td class="num">0.15</td><td class="num">0.20</td><td class="num">0.05</td><td class="num">1.00</td></tr></tbody></table></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Dependency Settings</div><div class="card-note">Scenario-generation controls</div></div></div><div class="form-grid"><div class="field"><label>Method</label><select><option>Cholesky Correlation</option><option>Factor Model</option><option>Gaussian Copula</option><option>t-Copula</option></select></div><div class="field"><label>Correlation Basis</label><select><option>Shock Correlation</option><option>Asset Return Correlation</option></select></div><div class="field"><label>Tail Dependency</label><select><option>None / Gaussian</option><option>t-Copula Tail Dependence</option></select></div><div class="field"><label>Validation</label><select><option>Target vs Simulated</option></select></div></div><div class="actions"><button type="button" class="btn primary" data-toast="Dependency matrix validated and ready for scenario generation.">Validate Dependency</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="scenarios">
+        <div class="section-title">Scenario Generation</div>
+        <div class="section-desc">Configure and generate a mock market-consistent scenario set. No numerical simulation is performed yet; this screen demonstrates the intended workflow.</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Scenario Configuration</div><div class="card-note">Production-style controls</div></div><span class="badge neutral">Draft</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="scenarioCount">Number of Scenarios</label><input id="scenarioCount" type="number" min="100" max="100000" step="100" value="10000"></div>
+              <div class="field"><label for="projYears">Projection Years</label><input id="projYears" type="number" min="1" max="120" value="30"></div>
+              <div class="field"><label for="frequency">Frequency</label><select id="frequency"><option>Monthly</option><option>Quarterly</option><option>Annual</option></select></div>
+              <div class="field"><label for="seed">Random Seed</label><input id="seed" type="number" value="123456"></div>
+              <div class="field"><label for="measure">Measure</label><select id="measure"><option>Risk Neutral</option></select></div>
+              <div class="field"><label for="curveModel">Rate Model</label><select id="curveModel"><option>Hull-White 1 Factor</option><option>LMM / Displaced LMM</option><option>G2++</option></select></div>
+            </div>
+            <div class="actions"><button type="button" class="btn primary" id="generateScenarios">Generate Mock Scenarios</button><button type="button" class="btn secondary" data-toast="Scenario configuration saved for this mock session.">Save Setup</button></div>
+            <div class="progress" aria-label="Scenario generation progress"><span id="scenarioProgress"></span></div>
+            <div class="card-note" style="margin-top:8px" id="scenarioMessage">Ready to generate.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Generated Variables</div><div class="card-note">Planned scenario output fields</div></div></div>
+            <div class="summary-strip"><div class="mini"><div class="metric-label">RATE</div><div class="v">Short Rate</div></div><div class="mini"><div class="metric-label">CURVE</div><div class="v">1Y–30Y</div></div><div class="mini"><div class="metric-label">BONDS</div><div class="v">ZCB Prices</div></div><div class="mini"><div class="metric-label">EQUITY</div><div class="v">Price Index</div></div><div class="mini"><div class="metric-label">RETURN</div><div class="v">Total Return</div></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Month</th><th class="num">Short Rate</th><th class="num">10Y Zero</th><th class="num">ZCB 10Y</th><th class="num">Equity Index</th><th class="num">Monthly Return</th></tr></thead><tbody><tr><td>1</td><td>0</td><td class="num">3.25%</td><td class="num">3.85%</td><td class="num">0.6805</td><td class="num">100.00</td><td class="num">—</td></tr><tr><td>1</td><td>1</td><td class="num">3.18%</td><td class="num">3.79%</td><td class="num">0.6848</td><td class="num">101.42</td><td class="num">+1.42%</td></tr><tr><td>1</td><td>2</td><td class="num">3.31%</td><td class="num">3.88%</td><td class="num">0.6783</td><td class="num">99.90</td><td class="num">−1.50%</td></tr><tr><td>2</td><td>1</td><td class="num">3.41%</td><td class="num">3.93%</td><td class="num">0.6751</td><td class="num">98.67</td><td class="num">−1.33%</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="stress">
+        <div class="section-title">Deterministic Stress Testing</div>
+        <div class="section-desc">Layer deterministic market shocks on top of the stochastic ESG framework for ALM, capital and management-action analysis.</div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><div><div class="card-title">Stress Definition</div><div class="card-note">Build a combined multi-factor stress</div></div><span class="badge neutral">Draft</span></div><div class="form-grid"><div class="field"><label>Rate Parallel Shift</label><input value="+200 bps"></div><div class="field"><label>Yield Curve Twist</label><input value="+75 / -25 bps"></div><div class="field"><label>Equity Level Shock</label><input value="-30%"></div><div class="field"><label>Equity Vol Shock</label><input value="+10 vol pts"></div><div class="field"><label>Credit Spread Shock</label><input value="+150 bps"></div><div class="field"><label>FX Shock</label><input value="-15%"></div></div><div class="actions"><button type="button" class="btn primary" data-toast="Mock deterministic stress generated and compared with base scenario.">Run Stress</button></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Stress Impact Preview</div><div class="card-note">Illustrative market movement summary</div></div><span class="badge review">Severe</span></div><div class="summary-strip"><div class="mini"><div class="metric-label">10Y YIELD</div><div class="v">+184 bp</div></div><div class="mini"><div class="metric-label">EQUITY</div><div class="v">−30%</div></div><div class="mini"><div class="metric-label">BBB SPREAD</div><div class="v">+150 bp</div></div><div class="mini"><div class="metric-label">FX</div><div class="v">−15%</div></div><div class="mini"><div class="metric-label">ZCB 20Y</div><div class="v">−21%</div></div></div><div class="callout">The working version can export both the base stochastic scenario set and deterministic stressed curves/asset returns so downstream actuarial models can compare them consistently.</div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="export">
+        <div class="section-title">Scenario Output & Export</div>
+        <div class="section-desc">Separate stochastic modelling from downstream file formatting. The same scenario set can be mapped into generic CSV, Excel-style review output or a Prophet-specific template.</div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><div><div class="card-title">Export Configuration</div><div class="card-note">Output mapping layer</div></div><span class="badge neutral">Prototype</span></div><div class="form-grid"><div class="field"><label>Output Format</label><select><option>Prophet-Compatible Template</option><option>CSV</option><option>Scenario Table</option><option>Parquet / Large Data</option></select></div><div class="field"><label>Output Frequency</label><select><option>Monthly</option><option>Quarterly</option><option>Annual</option></select></div><div class="field"><label>Curve Tenors</label><select><option>Standard Tenors 1M–120Y</option><option>All Monthly Tenors</option><option>Custom Tenors</option></select></div><div class="field"><label>Scenario Range</label><input value="1–10,000"></div></div><div class="actions"><button type="button" class="btn primary" data-toast="Mock Prophet export prepared. Actual layout will be matched to the user's Prophet input specification.">Prepare Export</button><button type="button" class="btn secondary" data-toast="Output mapping saved for reuse.">Save Mapping</button></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Output Variables</div><div class="card-note">Planned scenario-file contents</div></div></div><div class="pill-row"><span class="pill">Scenario ID</span><span class="pill">Projection Date</span><span class="pill">Zero Curve 1M–120Y</span><span class="pill">Forward Curve</span><span class="pill">Discount Factors</span><span class="pill">ZCB Prices</span><span class="pill">Equity Return</span><span class="pill">Equity Total Return</span><span class="pill">Inflation / CPI</span><span class="pill">Credit Spreads</span><span class="pill">Ratings / Default</span><span class="pill">FX</span><span class="pill">Validation Metadata</span></div><div class="callout" style="margin-top:14px">The Prophet format will remain a configurable export template rather than being hard-coded into the ESG engine. Once an actual Prophet input file or guide is available, the mapping can be matched exactly.</div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="projection">
+        <div class="section-title">Scenario Projection</div>
+        <div class="section-desc">Visual exploration of projected yield rates, zero-coupon bonds and equity asset returns.</div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><div><div class="card-title">10Y Yield Fan Chart</div><div class="card-note">Mock percentile projection</div></div></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Projected ten year yield fan chart"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><path d="M50 136 C140 124,220 100,300 78 C390 53,475 44,594 42 L594 172 C475 163,390 148,300 139 C215 128,140 135,50 136 Z" fill="rgba(165,220,217,.22)"/><path d="M50 136 C140 130,220 113,300 100 C390 83,475 77,594 76 L594 152 C475 145,390 134,300 127 C220 120,140 132,50 136 Z" fill="rgba(105,210,231,.28)"/><path class="line1" d="M50 136 C140 134,220 124,300 115 C390 106,475 103,594 104"/><text class="svg-label" x="48" y="214">0</text><text class="svg-label" x="216" y="214">10Y</text><text class="svg-label" x="390" y="214">20Y</text><text class="svg-label" x="570" y="214">30Y</text></svg></div><div class="legend"><span><i class="swatch"></i>Median</span><span>Shaded bands: P5–P95 / P25–P75</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Equity Total Return Index</div><div class="card-note">Selected illustrative paths</div></div></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Equity total return projection paths"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><path class="line1" d="M50 164 C110 154,145 149,190 132 C235 119,270 127,310 102 C350 88,385 78,425 84 C468 73,520 52,594 39"/><path class="line2" d="M50 164 C105 169,145 155,190 160 C235 151,280 142,320 146 C375 133,420 123,470 109 C520 96,560 101,594 88"/><path class="line3" d="M50 164 C100 149,145 172,190 153 C225 142,270 166,315 149 C365 135,410 152,460 136 C510 127,555 115,594 121"/><text class="svg-label" x="48" y="214">0</text><text class="svg-label" x="216" y="214">10Y</text><text class="svg-label" x="390" y="214">20Y</text><text class="svg-label" x="570" y="214">30Y</text></svg></div><div class="legend"><span><i class="swatch"></i>Scenario 182</span><span><i class="swatch purple"></i>Scenario 1,204</span><span><i class="swatch amber"></i>Scenario 8,291</span></div></div>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <div class="card"><div class="card-head"><div><div class="card-title">Projected Yield Curves</div><div class="card-note">Scenario 182 at selected future dates</div></div></div><div class="chart"><svg viewBox="0 0 620 230" role="img" aria-label="Future yield curve projections"><line class="axis" x1="50" y1="194" x2="594" y2="194"/><line class="axis" x1="50" y1="25" x2="50" y2="194"/><path class="line1" d="M50 154 C130 143,200 132,270 115 C355 98,450 83,594 75"/><path class="line2" d="M50 121 C125 112,190 105,270 96 C350 87,450 82,594 79"/><path class="line3" d="M50 169 C130 154,205 139,270 130 C360 119,450 108,594 101"/><text class="svg-label" x="48" y="214">1Y</text><text class="svg-label" x="210" y="214">5Y</text><text class="svg-label" x="375" y="214">10Y</text><text class="svg-label" x="566" y="214">30Y</text></svg></div><div class="legend"><span><i class="swatch"></i>Today</span><span><i class="swatch purple"></i>Year 5</span><span><i class="swatch amber"></i>Year 10</span></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Scenario Drilldown</div><div class="card-note">Illustrative Scenario #8,291</div></div></div><div class="summary-strip"><div class="mini"><div class="metric-label">Y10 RATE</div><div class="v">5.10%</div></div><div class="mini"><div class="metric-label">Y10 EQUITY</div><div class="v">174</div></div><div class="mini"><div class="metric-label">MAX RATE</div><div class="v">6.42%</div></div><div class="mini"><div class="metric-label">MAX DD</div><div class="v">−31%</div></div><div class="mini"><div class="metric-label">ZCB 10Y</div><div class="v">0.609</div></div></div><div class="table-wrap"><table><thead><tr><th>Year</th><th class="num">Short Rate</th><th class="num">10Y Yield</th><th class="num">Equity Index</th><th class="num">Cum. Return</th></tr></thead><tbody><tr><td>1</td><td class="num">3.20%</td><td class="num">3.80%</td><td class="num">112</td><td class="num">+12%</td></tr><tr><td>5</td><td class="num">5.10%</td><td class="num">5.80%</td><td class="num">97</td><td class="num">−3%</td></tr><tr><td>10</td><td class="num">4.70%</td><td class="num">5.10%</td><td class="num">174</td><td class="num">+74%</td></tr><tr><td>20</td><td class="num">3.90%</td><td class="num">4.20%</td><td class="num">281</td><td class="num">+181%</td></tr></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="validation">
+        <div class="section-title">Validation Centre</div>
+        <div class="section-desc">Centralised market-consistency, martingale and model-integrity checks. Values are mock outputs but the layout is intended to mirror a production ESG validation workflow.</div>
+        <div class="actions" style="margin:0 0 14px"><button type="button" class="btn primary" id="runValidation">Run All Mock Tests</button><button type="button" class="btn secondary" data-toast="Mock validation report prepared for export.">Prepare Report</button></div>
+        <div class="grid3">
+          <div class="card"><div class="metric-label">MARKET CONSISTENCY</div><div class="metric">95%</div><div style="margin-top:9px"><span class="badge review">1 review item</span></div></div>
+          <div class="card"><div class="metric-label">RISK NEUTRALITY</div><div class="metric">100%</div><div style="margin-top:9px"><span class="badge pass">All pass</span></div></div>
+          <div class="card"><div class="metric-label">MODEL INTEGRITY</div><div class="metric">100%</div><div style="margin-top:9px"><span class="badge pass">All pass</span></div></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-head"><div><div class="card-title">Validation Tests</div><div class="card-note">Click Run All Mock Tests to refresh illustrative results</div></div><span class="badge pass" id="validationOverall"><span class="status-dot"></span>Overall Pass</span></div>
+          <div class="validation-list" id="validationRows">
+            <div class="validation-row"><div><div class="validation-name">Initial Yield Curve Reproduction</div><div class="validation-sub">E[D(0,T)] vs market P(0,T)</div></div><div class="num">0.03%</div><div class="num hide-sm">Tolerance 0.10%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Asset Martingale Test</div><div class="validation-sub">E[D(t)A(t)] / A(0)</div></div><div class="num">1.0018</div><div class="num hide-sm">Target 1.0000</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Zero-Coupon Bond Martingale</div><div class="validation-sub">E[D(0,t)P(t,T)] / P(0,T)</div></div><div class="num">0.9989</div><div class="num hide-sm">Target 1.0000</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Swaption Price Test</div><div class="validation-sub">ESG Monte Carlo price vs market price</div></div><div class="num">0.21%</div><div class="num hide-sm">Tolerance 0.50%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Swaption Implied Volatility</div><div class="validation-sub">Back-solved ESG IV vs market IV</div></div><div class="num">0.18 vol pts</div><div class="num hide-sm">Tolerance 0.15</div><span class="badge review"><span class="status-dot"></span>REVIEW</span></div>
+            <div class="validation-row"><div><div class="validation-name">Equity Option Price Test</div><div class="validation-sub">Discounted option payoff reproduction</div></div><div class="num">0.14%</div><div class="num hide-sm">Tolerance 0.50%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Equity Implied Volatility</div><div class="validation-sub">Model price converted to Black-Scholes IV</div></div><div class="num">0.11 vol pts</div><div class="num hide-sm">Tolerance 0.15</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Put-Call Parity</div><div class="validation-sub">Call / put / forward relationship</div></div><div class="num">0.01%</div><div class="num hide-sm">Tolerance 0.10%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Forward Equity Test</div><div class="validation-sub">Simulated forward vs theoretical forward</div></div><div class="num">0.07%</div><div class="num hide-sm">Tolerance 0.20%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+            <div class="validation-row"><div><div class="validation-name">Rate / Equity Correlation</div><div class="validation-sub">Generated shock correlation vs target</div></div><div class="num">−19.7%</div><div class="num hide-sm">Target −20.0%</div><span class="badge pass"><span class="status-dot"></span>PASS</span></div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card"><div class="card-head"><div><div class="card-title">ZCB Martingale Matrix</div><div class="card-note">Ratio to theoretical value; target = 1.0000</div></div></div><div style="overflow:auto"><div class="heatmap"><div class="cell head">Eval Time</div><div class="cell head">5Y</div><div class="cell head">10Y</div><div class="cell head">20Y</div><div class="cell head">30Y</div><div class="cell head">40Y</div><div class="cell head">Y1</div><div class="cell hm-good">1.0002</div><div class="cell hm-good">0.9997</div><div class="cell hm-good">1.0009</div><div class="cell hm-good">1.0012</div><div class="cell hm-good">0.9995</div><div class="cell head">Y2</div><div class="cell hm-good">1.0005</div><div class="cell hm-good">1.0001</div><div class="cell hm-good">0.9995</div><div class="cell hm-mid">1.0020</div><div class="cell hm-good">1.0010</div><div class="cell head">Y5</div><div class="cell head">—</div><div class="cell hm-good">0.9993</div><div class="cell hm-good">1.0014</div><div class="cell hm-good">1.0019</div><div class="cell hm-good">0.9988</div><div class="cell head">Y10</div><div class="cell head">—</div><div class="cell head">—</div><div class="cell hm-good">1.0005</div><div class="cell hm-good">0.9990</div><div class="cell hm-good">1.0013</div></div></div></div>
+          <div class="card"><div class="card-head"><div><div class="card-title">Swaption IV Difference</div><div class="card-note">Model IV minus market IV</div></div></div><div style="overflow:auto"><div class="heatmap"><div class="cell head">Expiry</div><div class="cell head">1Y</div><div class="cell head">2Y</div><div class="cell head">5Y</div><div class="cell head">10Y</div><div class="cell head">20Y</div><div class="cell head">1Y</div><div class="cell hm-good">+0.03</div><div class="cell hm-good">−0.02</div><div class="cell hm-good">+0.11</div><div class="cell hm-good">+0.08</div><div class="cell hm-mid">+0.17</div><div class="cell head">2Y</div><div class="cell hm-good">−0.04</div><div class="cell hm-good">+0.01</div><div class="cell hm-good">+0.12</div><div class="cell hm-good">+0.09</div><div class="cell hm-mid">+0.18</div><div class="cell head">5Y</div><div class="cell hm-good">+0.07</div><div class="cell hm-good">−0.06</div><div class="cell hm-good">+0.04</div><div class="cell hm-good">+0.10</div><div class="cell hm-good">+0.13</div><div class="cell head">10Y</div><div class="cell hm-mid">−0.16</div><div class="cell hm-good">+0.05</div><div class="cell hm-good">−0.02</div><div class="cell hm-good">+0.09</div><div class="cell hm-good">+0.14</div></div></div></div>
+        </div>
+      </section>
+
+      <div id="toast" aria-live="polite" style="margin-top:14px;font-size:12px;color:light-dark(#48617c,#b7c8db);min-height:20px"></div>
+    </main>
+  </div>
+
+  <script>
+    (()=>{
+      const root=document.getElementById('esgMock');
+      if(!root || root.dataset.ready==='1') return;
+      root.dataset.ready='1';
+      const title=document.getElementById('pageTitle');
+      const subtitle=document.getElementById('pageSubtitle');
+      const toast=document.getElementById('toast');
+      const themeToggle=document.getElementById('themeToggle');
+      const meta={dashboard:['Model Dashboard','Market-consistent scenario setup, calibration and validation overview.'],market:['Market Data','Yield curve, volatility, credit, FX and asset inputs used across the ESG.'],curves:['Yield Curve Calibration','Bootstrap, interpolate and extrapolate the initial term structure to 120 years.'],models:['Model Library','Configure stochastic models for rates, inflation, equity, credit, FX and other assets.'],calibration:['Model Calibration','Interest-rate, equity and future multi-asset calibration workspace.'],dependency:['Correlation & Dependency','Configure cross-factor dependency and validate simulated correlations.'],scenarios:['Scenario Generation','Configure and generate stochastic economic scenarios.'],projection:['Scenario Projection','Explore projected yield curves, zero-coupon bonds and equity returns.'],validation:['Validation Centre','Market-consistency, martingale and model-integrity testing.'],stress:['Stress Testing','Create deterministic multi-factor market stresses alongside stochastic scenarios.'],export:['Scenario Output & Export','Map scenario results into Prophet-compatible and generic output formats.']};
+      root.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
+        const page=btn.dataset.page;
+        root.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));
+        root.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===page));
+        title.textContent=meta[page][0];subtitle.textContent=meta[page][1];
+        toast.textContent='';
+        root.scrollIntoView({behavior:'smooth',block:'start'});
+      }));
+      root.querySelectorAll('[data-toast]').forEach(btn=>btn.addEventListener('click',()=>{toast.textContent=btn.dataset.toast;}));
+      themeToggle.addEventListener('click',()=>{
+        const dark=root.getAttribute('data-theme')==='dark';
+        if(dark){root.removeAttribute('data-theme');themeToggle.textContent='☾ Dark mode';themeToggle.setAttribute('aria-pressed','false');}
+        else{root.setAttribute('data-theme','dark');themeToggle.textContent='☀ Light mode';themeToggle.setAttribute('aria-pressed','true');}
+      });
+      const runProgress=(bar,duration,onDone)=>{
+        let value=0;
+        bar.style.width='0%';
+        const timer=setInterval(()=>{
+          value=Math.min(100,value+Math.max(4,Math.round(Math.random()*13)));
+          bar.style.width=value+'%';
+          if(value>=100){clearInterval(timer);onDone();}
+        },120);
+      };
+      const curveFramework=document.getElementById('curveFramework');
+      const curveInputType=document.getElementById('curveInputType');
+      const curveCompounding=document.getElementById('curveCompounding');
+      const interpMethod=document.getElementById('interpMethod');
+      const extrapMethod=document.getElementById('extrapMethod');
+      const curveLlp=document.getElementById('curveLlp');
+      const buildCurveBtn=document.getElementById('buildCurveBtn');
+      const loadFedCurveBtn=document.getElementById('loadFedCurveBtn');
+      const loadMyrCurveBtn=document.getElementById('loadMyrCurveBtn');
+      let currentCurveDataset='usd-fed';
+      let lastCurveResult=null;
+      const fedTenors=Array.from({length:30},(_,i)=>i+1);
+      const fedZeros=[4.0287,4.1041,4.1846,4.2685,4.3544,4.4409,4.5271,4.6119,4.6947,4.7747,4.8514,4.9245,4.9935,5.0582,5.1184,5.1740,5.2249,5.2711,5.3125,5.3492,5.3813,5.4088,5.4319,5.4506,5.4651,5.4757,5.4823,5.4852,5.4846,5.4805];
+      const myrMgsBonds=[['MX060002',4.7090,'15/09/2026',100.26],['MO160003',3.9000,'30/11/2026',100.32],['MS120002',3.8920,'15/03/2027',100.52],['MX070003',3.5020,'31/05/2027',100.33],['MO170004',3.8990,'16/11/2027',100.99],['MI230002',3.5190,'20/04/2028',100.59],['MS130005',3.7330,'15/06/2028',101.00],['MX080003',5.2480,'15/09/2028',104.20],['MG260002',3.2370,'15/03/2029',99.97],['MK220003',4.5040,'30/04/2029',103.28],['MO190002',3.8850,'15/08/2029',101.75],['MX100003',4.4980,'15/04/2030',104.05],['MI250001',3.3360,'15/05/2030',99.98],['MO200002',2.6320,'15/04/2031',96.65],['MX110004',4.2320,'30/06/2031',103.68],['MX120004',4.1270,'15/04/2032',103.33],['MO220001',3.5820,'15/07/2032',100.43],['MX130004',3.8440,'15/04/2033',101.76],['MT180003',4.6420,'07/11/2033',106.80],['MS190004',3.8280,'05/07/2034',101.57],['MY150004',4.2540,'31/05/2035',104.73],['MN250002',3.4760,'02/07/2035',98.85],['MX170003',4.7620,'07/04/2037',109.44],['MX180004',4.8930,'08/06/2038',110.93],['MS240001',4.0540,'18/04/2039',102.67],['MY190005',3.7570,'22/05/2040',99.09],['MS260001',3.7660,'15/01/2041',98.81],['MY220002',4.6960,'15/10/2042',109.32],['MZ130007',4.9350,'30/09/2043',112.53],['MX240002',4.1800,'16/05/2044',103.13],['MZ160002',4.7360,'15/03/2046',110.59],['MX260003',3.9870,'23/04/2046',100.41],['MZ180005',4.9210,'06/07/2048',113.61],['MZ200001',4.0650,'15/06/2050',100.83],['MZ230001',4.4570,'31/03/2053',106.65],['MZ250003',3.9170,'15/07/2055',97.27]];
+      const fedNss={b0:0.00183632505069158,b1:3.9585608330016,b2:-497.92511719727,b3:510.080611942214,t1:13.7135525337491,t2:13.8889300249411};
+      const pctValue=v=>{const s=String(v).trim();const n=Number(s.replace('%',''));if(!Number.isFinite(n))throw new Error('Invalid percentage: '+v);return n/100;};
+      const fmtPct=x=>(x*100).toFixed(4)+'%';
+      const fmtBp=x=>(x*10000).toFixed(2)+' bp';
+      const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+      const parseYears=v=>{const n=Number(String(v).replace(/[Yy]/g,'').trim());if(!Number.isFinite(n)||n<=0)throw new Error('Tenors must be positive numbers of years.');return n;};
+      function parseDmy(s){const [d,m,y]=String(s).split('/').map(Number);return new Date(Date.UTC(y,m-1,d));}
+      function daysBetween(a,b){return (b-a)/86400000;}
+      function isLeap(y){return y%4===0&&(y%100!==0||y%400===0);}
+      function actActYearFraction(a,b){let cur=new Date(a.getTime()),sum=0;while(cur<b){const y=cur.getUTCFullYear(),end=new Date(Date.UTC(y+1,0,1)),seg=end<b?end:b;sum+=daysBetween(cur,seg)/(isLeap(y)?366:365);cur=seg;}return sum;}
+      function lastDayUtc(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate();}
+      function subMonthsEom(d,n){const day=d.getUTCDate(),eom=day===lastDayUtc(d.getUTCFullYear(),d.getUTCMonth());let m=d.getUTCMonth()-n,y=d.getUTCFullYear()+Math.floor(m/12);m=((m%12)+12)%12;const target=eom?lastDayUtc(y,m):Math.min(day,lastDayUtc(y,m));return new Date(Date.UTC(y,m,target));}
+      function bondSchedule(valuation,maturity){const future=[];let d=new Date(maturity.getTime()),guard=0;while(d>valuation&&guard++<100){future.push(new Date(d.getTime()));d=subMonthsEom(d,6);}future.reverse();if(!future.length)throw new Error('Bond maturity must be after valuation date.');const next=future[0],prev=d,accruedFraction=clamp(daysBetween(prev,valuation)/daysBetween(prev,next),0,1);return {future,times:future.map(x=>actActYearFraction(valuation,x)),accruedFraction};}
+      function solveLinear(A,b){
+        const n=b.length;
+        if(!n||A.length!==n||A.some(r=>r.length!==n))throw new Error('Invalid calibration matrix.');
+        const scale=Math.max(1,...A.flat().map(v=>Math.abs(v)).filter(Number.isFinite));
+        const M=A.map((r,i)=>r.slice().concat(b[i]));
+        for(let c=0;c<n;c++){
+          let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+          if(Math.abs(M[p][c])<scale*1e-15){
+            M[c][c]+=scale*1e-12;
+            p=c;
+          }
+          [M[c],M[p]]=[M[p],M[c]];
+          const d=M[c][c];
+          if(!Number.isFinite(d)||Math.abs(d)<scale*1e-18)throw new Error('Curve calibration matrix is numerically singular. Reduce the number of Smith-Wilson anchor points or use a larger α.');
+          for(let j=c;j<=n;j++)M[c][j]/=d;
+          for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];if(Math.abs(f)>0)for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}
+        }
+        const x=M.map(r=>r[n]);
+        if(x.some(v=>!Number.isFinite(v)))throw new Error('Curve calibration returned a non-finite solution.');
+        return x;
+      }
+      function populateCurveRows(items,kind){const body=document.getElementById('curveInputBody');body.innerHTML='';items.forEach(item=>{const tr=document.createElement('tr'),instrument=item.instrument||'',maturity=item.maturity||'',coupon=Number(item.coupon||0),t=Number(item.t),q=Number(item.q),maturityDisplay=kind==='bondprice'?maturity+' · '+t.toFixed(4)+'Y':t.toFixed(t%1?4:0)+'Y';tr.dataset.instrument=instrument;tr.dataset.maturity=maturity;tr.dataset.coupon=coupon;tr.innerHTML='<td>'+instrument+'</td><td>'+maturityDisplay+'<input class="curve-tenor" type="hidden" value="'+t+'"></td><td class="num">'+(coupon?coupon.toFixed(4)+'%':'—')+'</td><td><input class="curve-quote" type="number" step="0.0001" value="'+q.toFixed(4)+'"></td><td class="num curve-node-zero">—</td><td class="num curve-node-df">—</td><td class="num curve-node-error">—</td><td><span class="badge neutral curve-node-status">INPUT</span></td>';body.appendChild(tr);});}
+      function inputRows(){
+        const rows=[...document.querySelectorAll('#curveInputBody tr')];
+        const data=rows.map((row,i)=>({row,i,instrument:row.dataset.instrument||('NODE-'+(i+1)),maturity:row.dataset.maturity||'',coupon:Number(row.dataset.coupon||0),t:parseYears(row.querySelector('.curve-tenor').value),q:Number(row.querySelector('.curve-quote').value)}));
+        if(!data.length)throw new Error('No market instruments are loaded.');
+        if(data.some(d=>!Number.isFinite(d.q)))throw new Error('Every market quote must be numeric.');
+        data.sort((a,b)=>a.t-b.t);
+        for(let i=1;i<data.length;i++)if(Math.abs(data[i].t-data[i-1].t)<1e-9)throw new Error('Duplicate tenor '+data[i].t+'Y.');
+        return data;
+      }
+      function logDfInterp(t,times,dfs){
+        if(t<=0)return 1;
+        let j=1;while(j<times.length&&times[j]<t-1e-12)j++;
+        if(j>=times.length)j=times.length-1;
+        if(Math.abs(times[j]-t)<1e-12)return dfs[j];
+        const i=Math.max(0,j-1),w=(t-times[i])/(times[j]-times[i]);
+        return Math.exp(Math.log(dfs[i])+(Math.log(dfs[j])-Math.log(dfs[i]))*w);
+      }
+      function naturalSpline(xs,ys){
+        const n=xs.length,y2=new Array(n).fill(0),u=new Array(n).fill(0);
+        for(let i=1;i<n-1;i++){
+          const sig=(xs[i]-xs[i-1])/(xs[i+1]-xs[i-1]);
+          const p=sig*y2[i-1]+2;y2[i]=(sig-1)/p;
+          u[i]=(6*((ys[i+1]-ys[i])/(xs[i+1]-xs[i])-(ys[i]-ys[i-1])/(xs[i]-xs[i-1]))/(xs[i+1]-xs[i-1])-sig*u[i-1])/p;
+        }
+        for(let k=n-2;k>=0;k--)y2[k]=y2[k]*y2[k+1]+u[k];
+        return x=>{
+          let lo=0,hi=n-1;while(hi-lo>1){const m=(hi+lo)>>1;if(xs[m]>x)hi=m;else lo=m;}
+          const h=xs[hi]-xs[lo],a=(xs[hi]-x)/h,b=(x-xs[lo])/h;
+          return a*ys[lo]+b*ys[hi]+((a*a*a-a)*y2[lo]+(b*b*b-b)*y2[hi])*h*h/6;
+        };
+      }
+      function bootstrapSwaps(data,freq){
+        const times=[0],dfs=[1],delta=1/freq,quoteErrors={};
+        for(const d of data){
+          const T=d.t,S=d.q/100,nPay=Math.round(T*freq);if(Math.abs(nPay*delta-T)>1e-7)throw new Error('Swap tenor '+T+'Y is incompatible with selected payment frequency.');
+          const value=x=>{const tt=times.concat(T),dd=dfs.concat(x);let ann=0;for(let k=1;k<=nPay;k++)ann+=delta*logDfInterp(k*delta,tt,dd);return (1-x)/ann-S;};
+          let lo=1e-6,hi=2,flo=value(lo),fhi=value(hi);if(flo*fhi>0)throw new Error('Could not bootstrap '+T+'Y swap.');
+          for(let it=0;it<100;it++){const mid=(lo+hi)/2,fm=value(mid);if(flo*fm<=0)hi=mid;else{lo=mid;flo=fm;}}times.push(T);dfs.push((lo+hi)/2);
+        }
+        let maxErr=0,sum2=0;for(const d of data){const T=d.t,S=d.q/100,nPay=Math.round(T*freq);let ann=0;for(let k=1;k<=nPay;k++)ann+=delta*logDfInterp(k*delta,times,dfs);const par=(1-logDfInterp(T,times,dfs))/ann,err=par-S;quoteErrors[d.instrument]=err;maxErr=Math.max(maxErr,Math.abs(err));sum2+=err*err;}
+        return {times,dfs,data,maxErr,rmse:Math.sqrt(sum2/data.length),errorType:'rate',quoteErrors};
+      }
+      function bondCleanPrice(d,times,dfs,valuation){const sched=bondSchedule(valuation,parseDmy(d.maturity)),cpn=d.coupon/2,accrued=cpn*sched.accruedFraction;let dirty=0;sched.times.forEach((t,i)=>{dirty+=(cpn+(i===sched.times.length-1?100:0))*logDfInterp(t,times,dfs);});return {clean:dirty-accrued,accrued};}
+      function bootstrapCouponBonds(data){
+        const valuation=parseDmy('21/07/2026'),times=[0],dfs=[1],quoteErrors={};
+        for(const d of data){if(!d.maturity)throw new Error('Coupon-bond mode requires maturity dates.');const T=d.t,sched=bondSchedule(valuation,parseDmy(d.maturity)),cpn=d.coupon/2,dirtyTarget=d.q+cpn*sched.accruedFraction;const value=x=>{const tt=times.concat(T),dd=dfs.concat(x);let pv=0;sched.times.forEach((t,i)=>{pv+=(cpn+(i===sched.times.length-1?100:0))*logDfInterp(t,tt,dd);});return pv-dirtyTarget;};let lo=1e-6,hi=2,flo=value(lo),fhi=value(hi);if(flo*fhi>0)throw new Error('Could not bootstrap MGS '+d.instrument+'.');for(let it=0;it<100;it++){const mid=(lo+hi)/2,fm=value(mid);if(flo*fm<=0)hi=mid;else{lo=mid;flo=fm;}}times.push(T);dfs.push((lo+hi)/2);}
+        let maxErr=0,sum2=0;for(const d of data){const err=bondCleanPrice(d,times,dfs,valuation).clean-d.q;quoteErrors[d.instrument]=err;maxErr=Math.max(maxErr,Math.abs(err));sum2+=err*err;}
+        return {times,dfs,data,maxErr,rmse:Math.sqrt(sum2/data.length),errorType:'price',quoteErrors,valuation};
+      }
+      function observedNodes(){
+        const data=inputRows(),type=curveInputType.value,comp=curveCompounding.value;
+        if(type==='swap')return bootstrapSwaps(data,Number(document.getElementById('swapFrequency').value));
+        if(type==='bondprice')return bootstrapCouponBonds(data);
+        const times=[0],dfs=[1];
+        for(const d of data){
+          let df;if(type==='df'){df=d.q;}else{const r=d.q/100;df=comp==='continuous'?Math.exp(-r*d.t):Math.pow(1+r,-d.t);}
+          if(!Number.isFinite(df)||df<=0)throw new Error('Invalid discount factor at '+d.t+'Y.');
+          times.push(d.t);dfs.push(df);
+        }
+        return {times,dfs,data,maxErr:0,rmse:0,errorType:'rate',quoteErrors:{}};
+      }
+      function zeroAt(t,df){return t===0?0:-Math.log(df)/t;}
+      function truncateObs(obs,llp){const maxT=obs.times[obs.times.length-1],L=Math.min(llp,maxT),times=[0],dfs=[1];for(let i=1;i<obs.times.length;i++)if(obs.times[i]<L-1e-10){times.push(obs.times[i]);dfs.push(obs.dfs[i]);}if(L>0){times.push(L);dfs.push(logDfInterp(L,obs.times,obs.dfs));}return {times,dfs,data:obs.data};}
+      function swAnchorObs(obs,llp){const liquid=truncateObs(obs,llp),times=[0],dfs=[1],end=liquid.times[liquid.times.length-1];for(let t=1;t<end-1e-9;t++){times.push(t);dfs.push(logDfInterp(t,liquid.times,liquid.dfs));}if(end>0){times.push(end);dfs.push(logDfInterp(end,liquid.times,liquid.dfs));}return {times,dfs,data:obs.data};}
+      function nodeCurve(){
+        const obs=observedNodes(),marketLast=obs.times[obs.times.length-1],requestedLlp=Number(curveLlp.value)||marketLast,last=Math.min(Math.max(requestedLlp,obs.times[1]),marketLast),liquid=truncateObs(obs,last),times=liquid.times,dfs=liquid.dfs,h=Math.round(clamp(Number(document.getElementById('curveHorizon').value)||120,30,150));
+        const zTimes=times.slice(1),zVals=zTimes.map((t,i)=>zeroAt(t,dfs[i+1])),spline=interpMethod.value==='cubic'&&zTimes.length>=3?naturalSpline(zTimes,zVals):null;
+        const dfInside=t=>{if(t<=0)return 1;if(t>=last)return dfs[dfs.length-1];if(interpMethod.value==='logdf')return logDfInterp(t,times,dfs);let j=0;while(j<zTimes.length&&zTimes[j]<t)j++;if(j===0)return Math.exp(-zVals[0]*t);if(interpMethod.value==='cubic')return Math.exp(-spline(t)*t);const i=j-1,w=(t-zTimes[i])/(zTimes[j]-zTimes[i]),z=zVals[i]+(zVals[j]-zVals[i])*w;return Math.exp(-z*t);};
+        let dfBeyond,longEnd;
+        if(extrapMethod.value==='smithwilson'){
+          const ufr=pctValue(document.getElementById('nodeUfr').value),tolRaw=String(document.getElementById('nodeTolerance').value).toLowerCase().replace('bp','').trim(),tol=(Number(tolRaw)||1)/10000,cp=parseYears(document.getElementById('nodeConvergencePoint').value||Math.max(last+40,60)),mode=document.getElementById('nodeAlphaMode').value,anchors=swAnchorObs(obs,last);let alpha=Number(document.getElementById('nodeAlpha').value);
+          if(mode==='auto'){const meets=a=>{const m=smithWilsonModel(anchors,ufr,a);return Math.abs(m.forward(cp)-m.omega)<=tol;};if(meets(0.05))alpha=0.05;else{let lo=0.05,hi=1;if(!meets(hi))throw new Error('Smith-Wilson did not meet the selected convergence criterion for α up to 1.0.');for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(meets(mid))hi=mid;else lo=mid;}alpha=hi;}document.getElementById('nodeAlpha').value=alpha.toFixed(6);}
+          if(!Number.isFinite(alpha)||alpha<=0)throw new Error('Smith-Wilson α must be positive.');const m=smithWilsonModel(anchors,ufr,alpha);dfBeyond=t=>m.price(t);longEnd='UFR '+(ufr*100).toFixed(2)+'% · α '+alpha.toFixed(6)+' · '+cp+'Y forward gap '+fmtBp(m.forward(cp)-m.omega);
+        }else{
+          const zLast=zeroAt(last,dfs[dfs.length-1]),prev=times.length>2?times[times.length-2]:0,dfPrev=times.length>2?dfs[dfs.length-2]:1,flatFwd=-(Math.log(dfs[dfs.length-1])-Math.log(dfPrev))/(last-prev);dfBeyond=t=>extrapMethod.value==='flatzero'?Math.exp(-zLast*t):dfs[dfs.length-1]*Math.exp(-flatFwd*(t-last));longEnd=extrapMethod.value==='flatzero'?'Flat zero '+fmtPct(zLast):'Flat forward '+fmtPct(flatFwd);
+        }
+        const points=[];for(let t=1;t<=h;t++){const df=t<=last?dfInside(t):dfBeyond(t);if(!Number.isFinite(df)||df<=0)throw new Error('Curve produced a non-positive discount factor at '+t+'Y.');points.push({t,df,z:zeroAt(t,df)});}const dfAt=t=>t<=last?dfInside(t):dfBeyond(t);
+        return {points,obs,last,marketLast,maxErr:obs.maxErr,rmse:obs.rmse,errorType:obs.errorType,method:curveInputType.value==='bondprice'?'MGS bond-price bootstrap + '+(extrapMethod.value==='smithwilson'?'Smith-Wilson':'node extrapolation'):'Node-based '+(extrapMethod.value==='smithwilson'?'+ Smith-Wilson':''),longEnd,dfAt};
+      }
+      function nssRatePct(t,p){
+        const x1=t/p.t1,x2=t/p.t2,L1=(1-Math.exp(-x1))/x1,L2=L1-Math.exp(-x1),L3=(1-Math.exp(-x2))/x2-Math.exp(-x2);
+        return p.b0+p.b1*L1+p.b2*L2+p.b3*L3;
+      }
+      function linearLeastSquares(X,y){
+        const m=X[0].length,A=Array.from({length:m},()=>Array(m).fill(0)),b=Array(m).fill(0);
+        for(let i=0;i<X.length;i++)for(let r=0;r<m;r++){b[r]+=X[i][r]*y[i];for(let c=0;c<m;c++)A[r][c]+=X[i][r]*X[i][c];}
+        return solveLinear(A,b);
+      }
+      function fitNssToNodes(obs){
+        const xs=obs.times.slice(1),ys=xs.map((t,i)=>zeroAt(t,obs.dfs[i+1])*100);
+        let best=null;
+        const taus=[0.25,0.5,1,2,3,5,7,10,12,14,16,20,25,30,40,50,60];
+        for(const t1 of taus)for(const t2 of taus){if(t2<=0||Math.abs(t2-t1)<0.05)continue;
+          const X=xs.map(t=>{const x1=t/t1,x2=t/t2,L1=(1-Math.exp(-x1))/x1;return [1,L1,L1-Math.exp(-x1),(1-Math.exp(-x2))/x2-Math.exp(-x2)];});
+          let beta;try{beta=linearLeastSquares(X,ys);}catch(e){continue;}
+          const p={b0:beta[0],b1:beta[1],b2:beta[2],b3:beta[3],t1,t2};let sse=0;for(let i=0;i<xs.length;i++){const e=nssRatePct(xs[i],p)-ys[i];sse+=e*e;}
+          if(!best||sse<best.sse)best={...p,sse};
+        }
+        if(!best)throw new Error('NSS fitting failed.');return best;
+      }
+      function nssCurve(){
+        const obs=observedNodes();let p;
+        if(document.getElementById('nssFitMode').value==='fit'){
+          p=fitNssToNodes(obs);document.getElementById('nssBeta0').value=p.b0.toFixed(10);document.getElementById('nssBeta1').value=p.b1.toFixed(10);document.getElementById('nssBeta2').value=p.b2.toFixed(10);document.getElementById('nssBeta3').value=p.b3.toFixed(10);document.getElementById('nssTau1').value=p.t1.toFixed(6);document.getElementById('nssTau2').value=p.t2.toFixed(6);
+        }else p={b0:Number(document.getElementById('nssBeta0').value),b1:Number(document.getElementById('nssBeta1').value),b2:Number(document.getElementById('nssBeta2').value),b3:Number(document.getElementById('nssBeta3').value),t1:Number(document.getElementById('nssTau1').value),t2:Number(document.getElementById('nssTau2').value)};
+        if(Object.values(p).some(v=>!Number.isFinite(v))||p.t1<=0||p.t2<=0)throw new Error('NSS parameters must be finite and τ1, τ2 must be positive.');
+        const h=Math.round(clamp(Number(document.getElementById('curveHorizon').value)||120,30,150)),points=[];
+        for(let t=1;t<=h;t++){const z=nssRatePct(t,p)/100,df=Math.exp(-z*t);points.push({t,z,df});}
+        let max=0,s2=0;for(let i=1;i<obs.times.length;i++){const t=obs.times[i],zObs=zeroAt(t,obs.dfs[i])*100,e=(nssRatePct(t,p)-zObs)/100;max=Math.max(max,Math.abs(e));s2+=e*e;}
+        const dfAt=t=>Math.exp(-(nssRatePct(t,p)/100)*t);
+        return {points,obs,last:obs.times[obs.times.length-1],marketLast:obs.times[obs.times.length-1],maxErr:max,rmse:Math.sqrt(s2/(obs.times.length-1)),errorType:'rate',method:'Nelson-Siegel-Svensson',longEnd:'120Y zero '+fmtPct(points[points.length-1].z)+'; mathematical asymptote β0 '+p.b0.toFixed(4)+'%',dfAt};
+      }
+      function wilson(t,u,omega,alpha){const mn=Math.min(t,u),mx=Math.max(t,u);return Math.exp(-omega*(t+u))*(alpha*mn-Math.exp(-alpha*mx)*Math.sinh(alpha*mn));}
+      function smithWilsonModel(obs,ufr,alpha){
+        const ts=obs.times.slice(1),ps=obs.dfs.slice(1),omega=Math.log(1+ufr),W=ts.map(t=>ts.map(u=>wilson(t,u,omega,alpha))),rhs=ts.map((t,i)=>ps[i]-Math.exp(-omega*t)),zeta=solveLinear(W,rhs);
+        const price=t=>Math.exp(-omega*t)+ts.reduce((s,u,j)=>s+zeta[j]*wilson(t,u,omega,alpha),0);
+        const forward=t=>{const h=1e-4,a=Math.max(1e-5,t-h),b=t+h,pa=price(a),pb=price(b);return -(Math.log(pb)-Math.log(pa))/(b-a);};
+        return {price,forward,omega,zeta};
+      }
+      function smithWilsonCurve(){
+        const obs=observedNodes(),last=obs.times[obs.times.length-1],ufr=pctValue(document.getElementById('ufr').value),tolRaw=String(document.getElementById('swTolerance').value).toLowerCase().replace('bp','').trim(),tol=(Number(tolRaw)||1)/10000;
+        const defaultCp=Math.max(last+40,60),cp=parseYears(document.getElementById('swConvergencePoint').value||defaultCp),mode=document.getElementById('swAlphaMode').value;
+        let alpha=Number(document.getElementById('convSpeed').value);
+        if(mode==='auto'){
+          const meets=a=>{const m=smithWilsonModel(obs,ufr,a);return Math.abs(m.forward(cp)-m.omega)<=tol;};
+          if(meets(0.05))alpha=0.05;else{let lo=0.05,hi=1;if(!meets(hi))throw new Error('Smith-Wilson did not meet the convergence criterion for α up to 1.0.');for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(meets(mid))hi=mid;else lo=mid;}alpha=hi;}
+          document.getElementById('convSpeed').value=alpha.toFixed(6);
+        }
+        if(!Number.isFinite(alpha)||alpha<=0)throw new Error('Smith-Wilson α must be positive.');
+        const m=smithWilsonModel(obs,ufr,alpha),h=Math.round(clamp(Number(document.getElementById('curveHorizon').value)||120,30,150)),points=[];
+        for(let t=1;t<=h;t++){const df=m.price(t);if(!Number.isFinite(df)||df<=0)throw new Error('Smith-Wilson produced a non-positive discount factor at '+t+'Y.');points.push({t,df,z:zeroAt(t,df)});}
+        let max=0,s2=0;for(let i=1;i<obs.times.length;i++){const t=obs.times[i],e=zeroAt(t,m.price(t))-zeroAt(t,obs.dfs[i]);max=Math.max(max,Math.abs(e));s2+=e*e;}
+        return {points,obs,last,maxErr:max,rmse:Math.sqrt(s2/(obs.times.length-1)),method:'Smith-Wilson',longEnd:'α '+alpha.toFixed(6)+' · '+cp+'Y forward gap '+fmtBp(m.forward(cp)-m.omega)};
+      }
+      function updateInputTable(result){
+        const rows=[...document.querySelectorAll('#curveInputBody tr')],obs=result.obs;
+        rows.forEach(row=>{row.querySelector('.curve-node-zero').textContent='—';row.querySelector('.curve-node-df').textContent='—';row.querySelector('.curve-node-error').textContent='—';const b=row.querySelector('.curve-node-status');b.className='badge neutral curve-node-status';b.textContent='INPUT';});
+        for(const d of obs.data){const match=rows.find(r=>(r.dataset.instrument||'')===d.instrument);if(!match)continue;const idx=obs.times.findIndex(t=>Math.abs(t-d.t)<1e-8),dfNode=idx>=0?obs.dfs[idx]:logDfInterp(d.t,obs.times,obs.dfs),dfModel=result.dfAt?result.dfAt(d.t):dfNode,zModel=zeroAt(d.t,dfModel);match.querySelector('.curve-node-zero').textContent=(zModel*100).toFixed(4)+'%';match.querySelector('.curve-node-df').textContent=dfModel.toFixed(8);let pass=true;if(curveInputType.value==='bondprice'){const err=Number(obs.quoteErrors[d.instrument]||0);match.querySelector('.curve-node-error').textContent=err.toFixed(5);pass=Math.abs(err)<=0.01;}else{const err=zModel-zeroAt(d.t,dfNode);match.querySelector('.curve-node-error').textContent=fmtBp(err);pass=Math.abs(err)<=0.0001;}const b=match.querySelector('.curve-node-status');if(d.t>result.last+1e-8&&curveFramework.value==='node'){b.className='badge neutral curve-node-status';b.textContent='OUTSIDE LLP';}else{b.className='badge '+(pass?'pass':'review')+' curve-node-status';b.textContent=pass?'PASS':'REVIEW';}}
+        document.getElementById('errorHeader').textContent=curveInputType.value==='bondprice'?'Price Repricing Error':'Calibration Error (bp)';
+      }
+      function drawForwardCurve(result){
+        const pts=result.points,h=pts[pts.length-1].t,fwds=pts.map((p,i)=>({t:p.t,f:-Math.log(p.df/(i?pts[i-1].df:1))*100})),mn=Math.min(...fwds.map(x=>x.f)),mx=Math.max(...fwds.map(x=>x.f)),pad=Math.max(0.15,(mx-mn)*0.12),ymin=mn-pad,ymax=mx+pad,xy=p=>[50+((p.t-1)/Math.max(1,h-1))*544,185-((p.f-ymin)/(ymax-ymin))*150],path=a=>a.map((p,i)=>{const [x,y]=xy(p);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' '),inside=fwds.filter(p=>p.t<=result.last),extra=fwds.filter(p=>p.t>=Math.ceil(result.last));document.getElementById('forwardObservedPath').setAttribute('d',path(inside));document.getElementById('forwardExtrapPath').setAttribute('d',path(extra));document.getElementById('forwardYMaxLabel').textContent=ymax.toFixed(2)+'%';document.getElementById('forwardYMidLabel').textContent=((ymin+ymax)/2).toFixed(2)+'%';document.getElementById('forwardYMinLabel').textContent=ymin.toFixed(2)+'%';
+      }
+      function drawCurve(result){
+        const pts=result.points,h=pts[pts.length-1].t,rates=pts.map(p=>p.z*100),mn=Math.min(...rates),mx=Math.max(...rates),pad=Math.max(0.15,(mx-mn)*0.12),ymin=mn-pad,ymax=mx+pad;
+        const xy=p=>[50+(p.t/h)*544,185-((p.z*100-ymin)/(ymax-ymin))*150];
+        const observed=pts.filter(p=>p.t<=result.last),extra=pts.filter(p=>p.t>=result.last),path=a=>a.map((p,i)=>{const [x,y]=xy(p);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ');
+        document.getElementById('curveObservedPath').setAttribute('d',path(observed));document.getElementById('curveExtrapPath').setAttribute('d',path(extra));
+        const x=50+(result.last/h)*544;document.getElementById('curveLlpLine').setAttribute('x1',x);document.getElementById('curveLlpLine').setAttribute('x2',x);document.getElementById('curveLlpLabel').setAttribute('x',Math.min(520,x+5));document.getElementById('curveLlpLabel').textContent='Last observed '+result.last+'Y';
+        document.getElementById('curveYMaxLabel').textContent=ymax.toFixed(2)+'%';document.getElementById('curveYMidLabel').textContent=((ymin+ymax)/2).toFixed(2)+'%';document.getElementById('curveYMinLabel').textContent=ymin.toFixed(2)+'%';
+      }
+      function updateCurveUi(result){
+        lastCurveResult=result;updateInputTable(result);drawCurve(result);drawForwardCurve(result);document.getElementById('inputNodesKpi').textContent=result.obs.times.length-1;document.getElementById('llpKpi').textContent=result.last.toFixed(result.last%1?2:0)+'Y';const fitText=result.errorType==='price'?result.maxErr.toFixed(5)+' price':fmtBp(result.maxErr),rmseText=result.errorType==='price'?result.rmse.toFixed(5)+' price':fmtBp(result.rmse);document.getElementById('maxFitKpi').textContent=fitText;document.getElementById('rmseKpi').textContent=rmseText;
+        document.getElementById('curveHeroMarket').textContent=document.getElementById('curveCurrency').value;document.getElementById('curveHeroLlp').textContent=result.last.toFixed(result.last%1?2:0)+'Y';document.getElementById('curveHeroHorizon').textContent=result.points[result.points.length-1].t+'Y';
+        const body=document.getElementById('curveResultsBody');body.innerHTML='';
+        for(const p of result.points){const t=p.t,prev=t===1?{df:1}:result.points[t-2],fwd=-Math.log(p.df/prev.df),extra=t>result.last;const tr=document.createElement('tr');tr.innerHTML='<td>'+t+'Y</td><td><span class="region-tag '+(extra?'extra':'')+'">'+(extra?'EXTRAPOLATED':'LIQUID / FITTED')+'</span></td><td class="num">'+(p.z*100).toFixed(6)+'%</td><td class="num">'+p.df.toFixed(10)+'</td><td class="num">'+(fwd*100).toFixed(6)+'%</td>';body.appendChild(tr);}
+        const dfsOk=result.points.every(p=>Number.isFinite(p.df)&&p.df>0),fwds=result.points.map((p,i)=>-Math.log(p.df/(i?result.points[i-1].df:1))),jumps=fwds.slice(1).map((f,i)=>Math.abs(f-fwds[i])),maxJump=Math.max(...jumps,0);
+        const fitPass=result.errorType==='price'?result.maxErr<=0.01:result.maxErr<=0.0001;document.getElementById('curveFitValidation').textContent=fitText;document.getElementById('curveFitBadge').className='badge '+(fitPass?'pass':'review');document.getElementById('curveFitBadge').textContent=fitPass?'PASS':'REVIEW';
+        document.getElementById('curveDfValidation').textContent=dfsOk?'All positive':'Issue found';document.getElementById('curveDfBadge').className='badge '+(dfsOk?'pass':'fail');document.getElementById('curveDfBadge').textContent=dfsOk?'PASS':'FAIL';
+        document.getElementById('curveForwardValidation').textContent='Max jump '+fmtBp(maxJump);document.getElementById('curveForwardBadge').className='badge '+(Number.isFinite(maxJump)?'pass':'fail');document.getElementById('curveForwardBadge').textContent=Number.isFinite(maxJump)?'PASS':'FAIL';
+        document.getElementById('curveLongEndValidation').textContent=result.longEnd;document.getElementById('curveLongEndBadge').className='badge pass';document.getElementById('curveLongEndBadge').textContent='METHOD';
+        document.getElementById('curveStatusBadge').className='badge pass';document.getElementById('curveStatusBadge').textContent='Calculated';document.getElementById('curveConstructedBadge').textContent='Calculated';document.getElementById('curveCalcMessage').textContent='Calibrated successfully from '+result.obs.data.length+' sourced market instruments. Spot rates, discount factors, forward rates, validation metrics and both graphs are calculated from the current inputs.';
+      }
+      function refreshCurveMethodFields(){
+        const m=curveFramework.value;document.getElementById('nodeMethodFields').style.display=m==='node'?'block':'none';document.getElementById('nssMethodFields').style.display=m==='nss'?'block':'none';document.getElementById('swMethodFields').style.display=m==='sw'?'block':'none';
+        const swap=curveInputType.value==='swap';document.getElementById('swapFrequencyField').style.display=swap&&m==='node'?'flex':'none';document.getElementById('swapConventionField').style.display=swap&&m==='node'?'flex':'none';curveCompounding.disabled=curveInputType.value!=='spot';
+        document.getElementById('nodeSwFields').style.display=m==='node'&&extrapMethod.value==='smithwilson'?'block':'none';
+        document.getElementById('quoteHeader').textContent=curveInputType.value==='df'?'Discount Factor':curveInputType.value==='swap'?'Par Swap Rate (%)':curveInputType.value==='bondprice'?'Clean Price':'Zero Rate (%)';
+        const explanation=m==='nss'?'NSS fits a six-parameter function directly to the zero curve. β0 is the long-run level; β1 primarily controls slope; β2 and β3 provide two curvature components; τ1 and τ2 control their decay locations.':m==='sw'?'Smith-Wilson fits the discount function to liquid zero-coupon prices. UFR determines the asymptotic forward level and α controls convergence speed.':curveInputType.value==='bondprice'?'Coupon-bond mode converts each clean government-bond price to a dirty price using semiannual coupon accrual, bootstraps discount factors sequentially under log-linear discount-factor interpolation, then derives continuous spot and one-year forward curves.':'Node-based mode keeps observed market nodes explicit. Interpolation fills the liquid region up to the selected LLP; the selected long-end rule applies only after the LLP.';document.getElementById('curveMethodExplanation').textContent=explanation;
+      }
+      function loadFedData(){
+        currentCurveDataset='usd-fed';curveFramework.value='node';curveInputType.value='spot';curveCompounding.value='continuous';interpMethod.value='logdf';extrapMethod.value='smithwilson';curveLlp.value='30';document.getElementById('curveHorizon').value='120';document.getElementById('curveCurrency').value='USD';document.getElementById('curveSource').value='Federal Reserve GSW · 14-Aug-2026';document.getElementById('curveHeroAsOf').textContent='14 Aug 2026';document.getElementById('curveHeroSource').textContent='Federal Reserve GSW';document.getElementById('inputTableNote').textContent='Federal Reserve Gürkaynak-Sack-Wright continuously-compounded Treasury zero-coupon yields, 1Y–30Y, 14-Aug-2026';document.getElementById('curveSourceBadge').textContent='FED REAL SPOT';document.getElementById('curveSourceNote').innerHTML='<strong>Real source:</strong> Federal Reserve Gürkaynak-Sack-Wright nominal yield-curve table, 14-Aug-2026. SVENY01–SVENY30 are continuously compounded zero-coupon yields. This app uses those real spot nodes and calculates discount factors, interpolation, Smith-Wilson extrapolation and one-year continuous forward rates.';populateCurveRows(fedTenors.map((t,i)=>({instrument:'SVENY'+String(t).padStart(2,'0'),t,q:fedZeros[i]})),'spot');document.getElementById('nodeUfr').value='3.30%';document.getElementById('nodeAlphaMode').value='manual';document.getElementById('nodeAlpha').value='0.136747';document.getElementById('nodeTolerance').value='1 bp';document.getElementById('nodeConvergencePoint').value='70Y';document.getElementById('nssBeta0').value=fedNss.b0;document.getElementById('nssBeta1').value=fedNss.b1;document.getElementById('nssBeta2').value=fedNss.b2;document.getElementById('nssBeta3').value=fedNss.b3;document.getElementById('nssTau1').value=fedNss.t1;document.getElementById('nssTau2').value=fedNss.t2;refreshCurveMethodFields();buildCurve();
+      }
+      function loadMyrData(){
+        currentCurveDataset='myr-bnm';curveFramework.value='node';curveInputType.value='bondprice';interpMethod.value='logdf';extrapMethod.value='smithwilson';curveLlp.value='15';document.getElementById('curveHorizon').value='120';document.getElementById('curveCurrency').value='MYR';document.getElementById('curveSource').value='Bank Negara Malaysia FAST · 21-Jul-2026';document.getElementById('curveHeroAsOf').textContent='21 Jul 2026';document.getElementById('curveHeroSource').textContent='Bank Negara Malaysia FAST';document.getElementById('inputTableNote').textContent='Bank Negara Malaysia FAST MGS indicative mid-prices, coupons and maturities, 21-Jul-2026';document.getElementById('curveSourceBadge').textContent='BNM REAL PRICES';document.getElementById('curveSourceNote').innerHTML='<strong>Real source:</strong> Bank Negara Malaysia FAST MGS Indicative Price list as at 21-Jul-2026. This app independently bootstraps a model-implied MGS zero-coupon spot curve from published clean prices and coupons using semiannual cash flows, MGS Act/Act-style coupon accrual and log-linear discount-factor interpolation. It is not the proprietary BPAM official spot curve.';const valuation=parseDmy('21/07/2026');populateCurveRows(myrMgsBonds.map(b=>({instrument:b[0],coupon:b[1],maturity:b[2],q:b[3],t:actActYearFraction(valuation,parseDmy(b[2]))})),'bondprice');document.getElementById('nodeUfr').value='5.00%';document.getElementById('nodeAlphaMode').value='manual';document.getElementById('nodeAlpha').value='0.100000';document.getElementById('nodeTolerance').value='0.1 bp';document.getElementById('nodeConvergencePoint').value='60Y';refreshCurveMethodFields();buildCurve();
+      }
+      function buildCurve(){
+        try{
+          buildCurveBtn.disabled=true;buildCurveBtn.textContent='Building…';
+          document.getElementById('curveStatusBadge').textContent='Building';document.getElementById('curveStatusBadge').className='badge review';document.getElementById('curveCalcMessage').textContent='Calculating the liquid curve, long-end extrapolation and all annual outputs…';
+          const horizon=Math.round(clamp(Number(document.getElementById('curveHorizon').value)||120,30,150));document.getElementById('curveHorizon').value=horizon;
+          const result=curveFramework.value==='nss'?nssCurve():curveFramework.value==='sw'?smithWilsonCurve():nodeCurve();
+          if(!result.points||result.points.length!==horizon)throw new Error('The curve engine did not return the requested '+horizon+' annual points.');
+          updateCurveUi(result);document.getElementById('curveChartNote').textContent=result.method+' · continuous spot rates';toast.textContent='Curve built successfully through '+horizon+'Y using '+result.method+'.';
+        }
+        catch(e){console.error(e);document.getElementById('curveStatusBadge').textContent='Error';document.getElementById('curveStatusBadge').className='badge fail';document.getElementById('curveCalcMessage').textContent='Build failed: '+e.message;toast.textContent='Curve calculation error: '+e.message;}
+        finally{buildCurveBtn.disabled=false;buildCurveBtn.textContent='Build 120Y Curve';}
+      }
+      curveFramework.addEventListener('change',refreshCurveMethodFields);curveInputType.addEventListener('change',refreshCurveMethodFields);extrapMethod.addEventListener('change',refreshCurveMethodFields);buildCurveBtn.addEventListener('click',buildCurve);loadFedCurveBtn.addEventListener('click',loadFedData);loadMyrCurveBtn.addEventListener('click',loadMyrData);document.getElementById('loadFedCurveBtnTop').addEventListener('click',loadFedData);document.getElementById('loadMyrCurveBtnTop').addEventListener('click',loadMyrData);document.getElementById('downloadCurveCsvBtn').addEventListener('click',()=>{if(!lastCurveResult)return;const lines=['Year,Region,Continuous Spot Rate,Discount Factor,1Y Forward Rate'];lastCurveResult.points.forEach((p,i)=>{const prev=i?lastCurveResult.points[i-1].df:1,f=-Math.log(p.df/prev);lines.push([p.t,p.t>lastCurveResult.last?'Extrapolated':'Liquid / Fitted',(p.z*100).toFixed(8),p.df.toFixed(12),(f*100).toFixed(8)].join(','));});const blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yield_curve_'+document.getElementById('curveCurrency').value+'_'+lastCurveResult.points[lastCurveResult.points.length-1].t+'Y.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});loadFedData();
+      const calBtn=document.getElementById('runCalibration');
+      calBtn.addEventListener('click',()=>{
+        calBtn.disabled=true;calBtn.textContent='Calibrating…';toast.textContent='Running mock Hull-White calibration…';
+        runProgress(document.getElementById('calProgress'),1000,()=>{calBtn.disabled=false;calBtn.textContent='Run Mock Calibration';document.getElementById('rateCalBadge').textContent='Calibrated';toast.textContent='Mock calibration complete. Swaption fit refreshed.';});
+      });
+      const genBtn=document.getElementById('generateScenarios');
+      genBtn.addEventListener('click',()=>{
+        const input=document.getElementById('scenarioCount');let n=Number(input.value);
+        if(!Number.isFinite(n))n=10000;n=Math.max(100,Math.min(100000,Math.round(n)));input.value=n;
+        const yearsInput=document.getElementById('projYears');let y=Number(yearsInput.value);if(!Number.isFinite(y))y=30;y=Math.max(1,Math.min(120,Math.round(y)));yearsInput.value=y;
+        genBtn.disabled=true;genBtn.textContent='Generating…';document.getElementById('scenarioMessage').textContent='Generating mock scenario set…';toast.textContent='';
+        runProgress(document.getElementById('scenarioProgress'),1100,()=>{genBtn.disabled=false;genBtn.textContent='Generate Mock Scenarios';document.getElementById('scenarioMessage').textContent=n.toLocaleString()+' mock scenarios generated for '+y+' years.';document.getElementById('dashScenarios').textContent=n.toLocaleString();toast.textContent='Scenario generation complete. Projection and validation views are ready.';});
+      });
+      const valBtn=document.getElementById('runValidation');
+      valBtn.addEventListener('click',()=>{
+        valBtn.disabled=true;valBtn.textContent='Running Tests…';toast.textContent='Running mock market-consistency and martingale tests…';
+        setTimeout(()=>{valBtn.disabled=false;valBtn.textContent='Run All Mock Tests';document.getElementById('validationOverall').innerHTML='<span class="status-dot"></span>Overall Pass';toast.textContent='Mock validation complete: all core tests pass; swaption IV retains one review item.';},900);
+      });
+      // Initial sourced curve is loaded by loadFedData() above.
+    })();
+  </script>
+</div>
